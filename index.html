@@ -6,16 +6,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mobin Emami | SEO & Digital Marketing Portfolio</title>
   <meta name="description" content="SEO portfolio of Mobin Emami: case studies in organic growth, lead generation, technical SEO and site launches.">
+  <!-- Tells search engines not to list this page or follow its links -->
   <meta name="robots" content="noindex, nofollow">
 
   <style>
     /* ===== Colors and base styles ===== */
     :root {
-      --text: #1a1a1a;
-      --muted: #5f6368;
-      --line: #e5e7eb;
-      --bg-soft: #f7f8fa;
-      --accent: #1a56db;
+      --text: #040f16;      /* near-black: headings and body text */
+      --muted: #4f5a62;     /* softer text for labels and descriptions */
+      --line: #f0dde2;      /* borders and dividers */
+      --bg: #fff9fb;        /* page background */
+      --card: #ffffff;      /* cards sit slightly brighter than the page */
+      --bg-soft: #fcecef;   /* tinted boxes behind headline numbers */
+      --accent: #c1292e;    /* red: buttons, links and key numbers */
     }
     * { box-sizing: border-box; }
     body {
@@ -23,7 +26,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       color: var(--text);
       line-height: 1.6;
-      background: #fff;
+      background: var(--bg);
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
@@ -55,10 +58,10 @@
     /* Two columns on desktop, one column on phones */
     .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
-    .card { border: 1px solid var(--line); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; }
     .card-tag { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
     .card h3 { margin: 6px 0 8px; font-size: 1.15rem; }
-    .card-result { font-size: 1.3rem; font-weight: 700; margin: 8px 0 4px; }
+    .card-result { font-size: 1.3rem; font-weight: 700; margin: 8px 0 4px; color: var(--accent); }
     .card p { margin: 0 0 16px; }
     .card .link { margin-top: auto; font-weight: 600; }
     .soon { margin-top: auto; color: var(--muted); font-style: italic; }
@@ -90,7 +93,6 @@
       <div class="buttons">
         <!-- Upload your resume to the repo as resume.pdf -->
         <a class="btn btn-primary" href="resume.pdf">Download resume</a>
-        <!-- Replace # with your LinkedIn profile URL -->
         <a class="btn" href="https://www.linkedin.com/in/mobin-emami-19ba61303/">LinkedIn</a>
         <a class="btn" href="mailto:mobinemamy@gmail.com">Email me</a>
       </div>
