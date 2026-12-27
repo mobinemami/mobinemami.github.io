@@ -10,84 +10,146 @@
   <meta name="robots" content="noindex, nofollow">
 
   <style>
-    /* ===== Colors and base styles ===== */
+    /* ===== Colors ===== */
     :root {
       --text: #040f16;      /* near-black: headings and body text */
       --muted: #4f5a62;     /* softer text for labels and descriptions */
-      --line: #f0dde2;      /* borders and dividers */
+      --line: #f0dde2;      /* borders */
       --bg: #fff9fb;        /* page background */
-      --card: #ffffff;      /* cards sit slightly brighter than the page */
-      --bg-soft: #fcecef;   /* tinted boxes behind headline numbers */
+      --card: #ffffff;      /* cards */
+      --bg-soft: #fcecef;   /* light red tint for tags */
       --accent: #c1292e;    /* red: buttons, links and key numbers */
+      --shadow: 0 1px 2px rgba(4, 15, 22, 0.04), 0 4px 16px rgba(4, 15, 22, 0.06);
+      --shadow-hover: 0 2px 4px rgba(4, 15, 22, 0.06), 0 10px 28px rgba(4, 15, 22, 0.09);
     }
+
+    /* ===== Base ===== */
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       color: var(--text);
       line-height: 1.6;
-      background: var(--bg);
+      background-color: var(--bg);
+      /* Faint pattern of tool icons: search, analytics chart, code, speed gauge, tag, link */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' fill='none' stroke='%23c1292e' stroke-opacity='0.07' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='42' cy='42' r='16'/%3E%3Cpath d='M54 54l14 14'/%3E%3Cpath d='M200 70V40M215 70V28M230 70V52M190 74h50'/%3E%3Cpath d='M110 160l-14 14 14 14M150 160l14 14-14 14M136 156l-12 36'/%3E%3Cpath d='M250 200a30 30 0 0 1 60 0'/%3E%3Cpath d='M280 200l14-14'/%3E%3Cpath d='M30 250l26-26h24v24l-26 26z'/%3E%3Ccircle cx='70' cy='234' r='3'/%3E%3Cpath d='M180 280a10 10 0 0 1 0-14l8-8a10 10 0 0 1 14 14l-3 3M196 266a10 10 0 0 1 0 14l-8 8a10 10 0 0 1-14-14l3-3'/%3E%3C/svg%3E");
+      background-size: 320px 320px;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-    section { padding: 48px 0; border-top: 1px solid var(--line); }
-    h2 { font-size: 1.4rem; margin: 0 0 8px; }
-    .section-intro { color: var(--muted); margin: 0 0 24px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    h2 { font-size: 1.5rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+    .section-intro { color: var(--muted); margin: 0 0 28px; }
+
+    /* ===== Top navigation ===== */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255, 249, 251, 0.9);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    .logo { font-weight: 700; color: var(--text); }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    @media (max-width: 640px) { .nav-links { display: none; } }
 
     /* ===== Header / hero ===== */
-    header { padding: 64px 0 48px; }
-    header h1 { font-size: 2.2rem; margin: 0; }
-    .role { font-size: 1.15rem; color: var(--muted); margin: 4px 0 16px; }
-    .intro { max-width: 680px; margin: 0 0 24px; }
-    .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+    header { padding: 88px 0 72px; }
+    .eyebrow {
+      display: inline-block; background: var(--bg-soft); color: var(--accent);
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 18px;
+    }
+    header h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.15; margin: 0 0 18px; letter-spacing: -0.02em; }
+    header h1 span { color: var(--accent); }
+    /* On phones, let the headline wrap naturally instead of forcing a line break */
+    @media (max-width: 640px) { header h1 br { display: none; } }
+    .intro { max-width: 640px; font-size: 1.1rem; color: var(--muted); margin: 0 0 32px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
-      display: inline-block; padding: 10px 18px; border-radius: 6px;
+      display: inline-block; padding: 11px 20px; border-radius: 8px;
       border: 1px solid var(--accent); font-weight: 600; font-size: 0.95rem;
+      background: var(--card); transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     .btn-primary { background: var(--accent); color: #fff; }
-    .btn:hover { text-decoration: none; opacity: 0.9; }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); box-shadow: var(--shadow); }
 
-    /* Headline numbers */
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-    .stat { background: var(--bg-soft); border-radius: 8px; padding: 16px 20px; }
-    .stat-number { font-size: 1.6rem; font-weight: 700; }
-    .stat-label { color: var(--muted); font-size: 0.9rem; }
+    /* ===== Sections and dividers ===== */
+    section { padding: 64px 0; position: relative; }
+    /* Divider: a hairline that fades at both ends, with a small red mark in the middle */
+    .divider {
+      height: 1px; max-width: 980px; margin: 0 auto;
+      background: linear-gradient(90deg, transparent, var(--line) 15%, var(--line) 85%, transparent);
+      position: relative;
+    }
+    .divider::after {
+      content: ""; position: absolute; left: 50%; top: -2px; transform: translateX(-50%);
+      width: 40px; height: 5px; border-radius: 3px; background: var(--accent);
+    }
 
     /* ===== Case study cards ===== */
-    /* Two columns on desktop, one column on phones */
-    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; }
-    .card-tag { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-    .card h3 { margin: 6px 0 8px; font-size: 1.15rem; }
-    .card-result { font-size: 1.3rem; font-weight: 700; margin: 8px 0 4px; color: var(--accent); }
-    .card p { margin: 0 0 16px; }
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    @media (max-width: 680px) { .cards { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 28px; display: flex; flex-direction: column;
+      box-shadow: var(--shadow); border-top: 3px solid var(--accent);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+    .card-tag { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .card h3 { margin: 8px 0 10px; font-size: 1.2rem; line-height: 1.35; }
+    .card-result { font-size: 1.35rem; font-weight: 700; color: var(--accent); margin: 4px 0 8px; }
+    .card p { margin: 0 0 20px; color: var(--muted); }
     .card .link { margin-top: auto; font-weight: 600; }
-    .soon { margin-top: auto; color: var(--muted); font-style: italic; }
+    .soon { margin-top: auto; color: var(--muted); font-style: italic; font-size: 0.92rem; }
 
-    /* ===== Simple lists (projects, samples, articles) ===== */
-    .item { padding: 16px 0; border-bottom: 1px solid var(--line); }
-    .item:last-child { border-bottom: none; }
-    .item h3 { margin: 0 0 4px; font-size: 1.05rem; }
-    .item p { margin: 0; color: var(--muted); }
+    /* ===== Smaller cards (projects, planning and writing samples) ===== */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .item {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      padding: 20px 22px; box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .item:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .item h3 { margin: 0 0 6px; font-size: 1.02rem; line-height: 1.4; }
+    .item p { margin: 0; color: var(--muted); font-size: 0.94rem; }
 
     /* ===== Footer ===== */
-    footer { padding: 40px 0 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
-    .tools { margin-bottom: 12px; }
-    .note { font-size: 0.8rem; }
+    footer { padding: 48px 0 64px; color: var(--muted); font-size: 0.9rem; }
+    .tools { margin: 0 0 14px; }
+    .tools strong { color: var(--text); }
+    .note { font-size: 0.8rem; margin: 0; }
   </style>
 </head>
 <body>
 
+  <!-- ================= TOP NAVIGATION ================= -->
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="#">Mobin Emami<span>.</span></a>
+      <div class="nav-links">
+        <a href="#case-studies">Case studies</a>
+        <a href="#projects">Projects</a>
+        <a href="#planning">Planning</a>
+        <a href="#writing">Writing</a>
+        <a href="mailto:mobinemamy@gmail.com">Contact</a>
+      </div>
+    </div>
+  </nav>
+
   <!-- ================= HEADER ================= -->
   <header>
     <div class="wrap">
-      <h1>Mobin Emami</h1>
-      <p class="role">SEO & Digital Marketing Specialist</p>
+      <span class="eyebrow">SEO & Digital Marketing Specialist</span>
+      <h1>I grow organic traffic<br>and turn it into <span>leads</span>.</h1>
       <p class="intro">
-        I grow organic traffic and turn it into leads. Started as a content writer, promoted to Content Lead,
-        and now run a company's digital marketing end to end: site structure, content, speed, tracking and conversion.
+        Started as a content writer, promoted to Content Lead, and now run a company's digital marketing
+        end to end: site structure, content, speed, tracking and conversion.
       </p>
 
       <div class="buttons">
@@ -96,24 +158,10 @@
         <a class="btn" href="https://www.linkedin.com/in/mobin-emami-19ba61303/">LinkedIn</a>
         <a class="btn" href="mailto:mobinemamy@gmail.com">Email me</a>
       </div>
-
-      <!-- Headline numbers: each one comes from a case study below -->
-      <div class="stats">
-        <div class="stat">
-          <div class="stat-number">25×</div>
-          <div class="stat-label">daily organic clicks (Apr → Dec 2026)</div>
-        </div>
-        <div class="stat">
-          <div class="stat-number">60</div>
-          <div class="stat-label">website quote requests in 2 months, no paid ads</div>
-        </div>
-        <div class="stat">
-          <div class="stat-number">99–100</div>
-          <div class="stat-label">mobile PageSpeed score after optimization</div>
-        </div>
-      </div>
     </div>
   </header>
+
+  <div class="divider"></div>
 
   <!-- ================= FEATURED CASE STUDIES ================= -->
   <section id="case-studies">
@@ -168,18 +216,24 @@
     </div>
   </section>
 
+  <div class="divider"></div>
+
   <!-- ================= PROJECTS ================= -->
   <section id="projects">
     <div class="wrap">
       <h2>Projects</h2>
       <p class="section-intro">Tools and features I built.</p>
 
-      <div class="item">
-        <h3><a href="https://hvaccenter.ca/shop/build-your-system/">HVAC System Builder</a></h3>
-        <p>A WooCommerce plugin that lets customers pair compatible indoor and outdoor units, with compatibility checks built on product attributes.</p>
+      <div class="grid">
+        <div class="item">
+          <h3><a href="https://hvaccenter.ca/shop/build-your-system/">HVAC System Builder</a></h3>
+          <p>A WooCommerce plugin that lets customers pair compatible indoor and outdoor units, with compatibility checks built on product attributes.</p>
+        </div>
       </div>
     </div>
   </section>
+
+  <div class="divider"></div>
 
   <!-- ================= PLANNING SAMPLES ================= -->
   <section id="planning">
@@ -187,21 +241,24 @@
       <h2>Planning samples</h2>
       <p class="section-intro">Strategy documents I prepared. Confidential details removed.</p>
 
-      <div class="item">
-        <h3>CofeMedia: homepage and site structure report</h3>
-        <p>Homepage sections, menu structure and footer internal linking for a streaming website.</p>
-      </div>
-      <div class="item">
-        <h3>PlayVR: site structure and social media strategy</h3>
-        <p>Site structure for a German and English website, plus buyer personas and a content plan.</p>
-      </div>
-      <!-- Keep this item only if you still have the Google Ads plan -->
-      <div class="item">
-        <h3>HVAC Center: Google Ads campaign plan</h3>
-        <p>Campaign structure, keywords and budget plan. Prepared but not launched; the owner paused it.</p>
+      <div class="grid">
+        <div class="item">
+          <h3>CofeMedia: homepage and site structure report</h3>
+          <p>Homepage sections, menu structure and footer internal linking for a streaming website.</p>
+        </div>
+        <div class="item">
+          <h3>PlayVR: site structure and social media strategy</h3>
+          <p>Site structure for a German and English website, plus buyer personas and a content plan.</p>
+        </div>
+        <div class="item">
+          <h3>HVAC Center: Google Ads campaign plan</h3>
+          <p>Campaign structure, keywords and budget plan. Prepared but not launched; the owner paused it.</p>
+        </div>
       </div>
     </div>
   </section>
+
+  <div class="divider"></div>
 
   <!-- ================= WRITING SAMPLES ================= -->
   <section id="writing">
@@ -209,24 +266,28 @@
       <h2>Writing samples</h2>
       <p class="section-intro">Published under my byline.</p>
 
-      <div class="item">
-        <h3><a href="https://www.saadatrent.com/mag/en/usa/usa-states-cities/">US States and US Cities 101</a></h3>
-        <p>Still ranking #4 on Google for its main keyword, about two years after publishing.</p>
-      </div>
-      <div class="item">
-        <h3><a href="https://www.saadatrent.com/mag/en/usa/usa-travel-cost/">US Travel Cost</a></h3>
-        <p>Still ranking #6 on Google for its main keyword, about two years after publishing.</p>
-      </div>
-      <div class="item">
-        <h3><a href="https://www.saadatrent.com/mag/en/uae/dubai-car-rental-seasonality/">Dubai Car Rental Seasonality</a></h3>
-        <p>A guide connecting travel content to the car rental business.</p>
-      </div>
-      <div class="item">
-        <h3><a href="https://rentkonim.com/mag/en/dubai-free-parking/">Free Parking in Dubai</a></h3>
-        <p>A practical guide written for a second brand.</p>
+      <div class="grid">
+        <div class="item">
+          <h3><a href="https://www.saadatrent.com/mag/en/usa/usa-states-cities/">US States and US Cities 101</a></h3>
+          <p>Still ranking #4 on Google for its main keyword, about two years after publishing.</p>
+        </div>
+        <div class="item">
+          <h3><a href="https://www.saadatrent.com/mag/en/usa/usa-travel-cost/">US Travel Cost</a></h3>
+          <p>Still ranking #6 on Google for its main keyword, about two years after publishing.</p>
+        </div>
+        <div class="item">
+          <h3><a href="https://www.saadatrent.com/mag/en/uae/dubai-car-rental-seasonality/">Dubai Car Rental Seasonality</a></h3>
+          <p>A guide connecting travel content to the car rental business.</p>
+        </div>
+        <div class="item">
+          <h3><a href="https://rentkonim.com/mag/en/dubai-free-parking/">Free Parking in Dubai</a></h3>
+          <p>A practical guide written for a second brand.</p>
+        </div>
       </div>
     </div>
   </section>
+
+  <div class="divider"></div>
 
   <!-- ================= FOOTER ================= -->
   <footer>
