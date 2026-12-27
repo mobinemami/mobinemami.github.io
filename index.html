@@ -31,11 +31,11 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       color: var(--text);
       line-height: 1.6;
-      background-color: var(--bg);
+      /* Tall decorative background that scrolls with the page (upload background.svg next to index.html).
+         It never shrinks below 1440px wide, so on smaller screens the side decorations crop off the edges
+         instead of sliding under the content. */
+      background: var(--bg) url("background.svg") top center / max(100%, 1440px) auto repeat-y;
     }
-    /* Decorative background: fixed behind the page, scaled to fill any screen size */
-    .bg-art { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.55; }
-    .bg-art svg { width: 100%; height: 100%; display: block; }
 
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
@@ -48,10 +48,10 @@
     .stripes { width: 100%; height: 100%; display: block; }
     .hero-text { padding: 72px 48px 64px 56px; max-width: 680px; align-self: center; }
     header h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1.1; margin: 0 0 24px; letter-spacing: -0.02em; }
-    /* Job title: second line of the h1, smaller, with a line above it like the resume */
+    /* Job title: second line of the h1, smaller and in red */
     header h1 .title {
       display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0;
-      margin-top: 16px; padding-top: 16px; border-top: 2px solid var(--text); max-width: 420px;
+      margin-top: 12px; color: var(--accent);
     }
     .intro { max-width: 560px; font-size: 1.1rem; color: var(--muted); margin: 0 0 28px; }
     .intro strong { color: var(--text); font-weight: 600; }
@@ -119,67 +119,6 @@
   </style>
 </head>
 <body>
-
-  <!-- ================= BACKGROUND SHAPES (decorative) ================= -->
-  <div class="bg-art" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2419 1512" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#c1292e" stroke-linecap="round">
-      <!-- Left column of dots, growing and getting stronger -->
-      <g fill="#c1292e" stroke="none">
-        <circle cx="416" cy="142" r="18" opacity="0.10"/>
-        <circle cx="416" cy="238" r="21" opacity="0.13"/>
-        <circle cx="416" cy="334" r="24" opacity="0.16"/>
-        <circle cx="416" cy="430" r="27" opacity="0.19"/>
-        <circle cx="416" cy="526" r="30" opacity="0.22"/>
-        <circle cx="416" cy="622" r="34" opacity="0.26"/>
-      </g>
-      <!-- Tall rounded pill with an inner line -->
-      <rect x="503" y="-220" width="390" height="1201" rx="195" stroke-width="1.5" opacity="0.18"/>
-      <path d="M544 141V705" stroke-width="1.5" opacity="0.25"/>
-      <!-- Row of large outline circles along the top -->
-      <g stroke-width="3" opacity="0.10">
-        <circle cx="1339" cy="142" r="100"/>
-        <circle cx="1620" cy="142" r="91"/>
-        <circle cx="1901" cy="142" r="81"/>
-        <circle cx="2182" cy="142" r="72"/>
-        <circle cx="2462" cy="142" r="63"/>
-      </g>
-      <!-- Large curved shape on the right -->
-      <path d="M2460 462H2056A563 563 0 0 0 1774 1512" stroke-width="2" opacity="0.22"/>
-      <path d="M2182 595H2460" stroke-width="4" opacity="0.28"/>
-      <!-- Right column of outline circles, shrinking -->
-      <g stroke-width="1.5">
-        <circle cx="2313" cy="697" r="34" opacity="0.26"/>
-        <circle cx="2313" cy="793" r="31" opacity="0.23"/>
-        <circle cx="2313" cy="889" r="28" opacity="0.20"/>
-        <circle cx="2313" cy="985" r="25" opacity="0.17"/>
-        <circle cx="2313" cy="1081" r="22" opacity="0.14"/>
-        <circle cx="2313" cy="1176" r="18" opacity="0.11"/>
-      </g>
-      <!-- Bottom-right row of dots, shrinking -->
-      <g fill="#c1292e" stroke="none">
-        <circle cx="1735" cy="1340" r="34" opacity="0.26"/>
-        <circle cx="1831" cy="1340" r="31" opacity="0.22"/>
-        <circle cx="1926" cy="1340" r="28" opacity="0.19"/>
-        <circle cx="2022" cy="1340" r="25" opacity="0.16"/>
-        <circle cx="2118" cy="1340" r="22" opacity="0.13"/>
-        <circle cx="2213" cy="1340" r="18" opacity="0.10"/>
-      </g>
-      <!-- Bottom-left row of outline circles, shrinking -->
-      <g stroke-width="1.5">
-        <circle cx="299" cy="1397" r="34" opacity="0.26"/>
-        <circle cx="395" cy="1397" r="31" opacity="0.23"/>
-        <circle cx="491" cy="1397" r="28" opacity="0.20"/>
-        <circle cx="587" cy="1397" r="25" opacity="0.17"/>
-        <circle cx="682" cy="1397" r="22" opacity="0.14"/>
-        <circle cx="778" cy="1397" r="18" opacity="0.11"/>
-      </g>
-      <!-- Bottom-left curved shape with an inner line -->
-      <path d="M0 687A170 170 0 0 1 150 857V1512" stroke-width="1.5" opacity="0.22"/>
-      <path d="M114 854V1417" stroke-width="1.5" opacity="0.22"/>
-      <!-- Half circle rising from the bottom edge -->
-      <path d="M1232 1512A192 192 0 0 1 1614 1512" stroke-width="1.5" opacity="0.18"/>
-    </svg>
-  </div>
 
   <!-- ================= HEADER ================= -->
   <header>
