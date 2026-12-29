@@ -9,7 +9,10 @@
   <!-- Tells search engines not to list this page or follow its links -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#f2eee8">
-
+  <script>
+    // If the intro already played in this tab, skip it (runs before the page is drawn, so there is no flash)
+    try { if (sessionStorage.getItem('introPlayed')) document.documentElement.classList.add('no-intro'); } catch (e) {}
+  </script>
   <style>
     /* ===== Colors and sizes (palette: #481914, #1D1412, #791F19, #52626C, #94C2D0; page background kept cream) ===== */
     :root {
@@ -126,6 +129,11 @@
     @media (prefers-reduced-motion: reduce) {
       .hero-mark .ln, .hero-mark .base, .hero-mark .pc, .hero-mark .step, .hero-text > * { animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; }
     }
+        /* Intro already seen in this tab: show the header finished, without animation */
+    .no-intro .hero-mark .ln, .no-intro .hero-mark .base, .no-intro .hero-mark .pc, .no-intro .hero-mark .step, .no-intro .hero-text > * { animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; }
+    /* Content fade-in: each block starts invisible and slightly lower, then settles in once */
+    .reveal { opacity: 0; transform: translateY(12px); }
+    .reveal.in { opacity: 1; transform: none; transition: opacity .5s ease-out, transform .5s ease-out; }
     .hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: 1.02; letter-spacing: -0.055em; }
     .hero .role { margin-top: .55rem; font-size: clamp(1.1rem, 1.7vw, 1.35rem); }
     .hero .intro { margin-top: 1rem; max-width: 46ch; font-size: clamp(1rem, 1.4vw, 1.15rem); color: var(--body); }
@@ -766,6 +774,36 @@
     window.addEventListener('resize', function () { measure(); update(); });
     measure();
     update();
+    
+    // ===== Intro plays once per tab =====
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var introPlays = !calm && !document.documentElement.classList.contains('no-intro');
+    try { sessionStorage.setItem('introPlayed', '1'); } catch (e) {}
+
+    // ===== Content fade-in: blocks fade in once as they come into view =====
+    // Content visible on load waits for the header animation; later blocks fade in as you scroll to them
+    var INTRO_END = 2700; // milliseconds: about when the header animation is done
+    var revealFrom = performance.now() + (introPlays ? INTRO_END : 0);
+    if (!calm && 'IntersectionObserver' in window) {
+      var blocks = document.querySelectorAll('.index, .section-head, .case, .source-note, .project, .sample, .writing-list, .about');
+      var io = new IntersectionObserver(function (entries) {
+        var wait = Math.max(0, revealFrom - performance.now());
+        var k = 0;
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          io.unobserve(el);
+          // Blocks that appear together fade in one after another, 90ms apart
+          setTimeout(function () {
+            el.classList.add('in');
+            // Afterwards, hand the element back to its normal hover effects
+            setTimeout(function () { el.classList.remove('reveal', 'in'); }, 600);
+          }, wait + k * 90);
+          k++;
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      blocks.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+    }
   </script>
 
 </body>
