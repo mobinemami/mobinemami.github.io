@@ -284,8 +284,18 @@
     @media (max-width: 62rem) {
       html { background: var(--paper); scroll-padding-top: 4.5rem; }
       .frame, .shell { display: contents; }
-      .hero-inner { flex-direction: column; align-items: flex-start; }
-      .hero-mark { width: 8rem; }
+            /* Phone header: shape on the left of the name and title; intro and buttons full width below */
+      .hero-inner {
+        display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1.1rem; align-items: center;
+        grid-template-areas: "mark name" "mark role" "intro intro" "contacts contacts";
+      }
+      .hero-text { display: contents; }
+      .hero-mark { grid-area: mark; width: clamp(8.25rem, 39vw, 11.25rem); }
+      /* name sits at the bottom of its row and the title at the top of the next, so they stay together beside the shape */
+      .hero h1 { grid-area: name; align-self: end; font-size: clamp(2rem, 9vw, 2.6rem); }
+      .hero .role { grid-area: role; align-self: start; margin-top: .4rem; font-size: 1rem; }
+      .hero .intro { grid-area: intro; margin-top: 1.4rem; }
+      .hero .contacts { grid-area: contacts; }
       .rail { position: sticky; top: 0; z-index: 5; overflow: visible; padding: 0; border-right: 0; }
       .rail-profile { display: none; }
       .index {
@@ -764,13 +774,24 @@
       document.documentElement.style.setProperty('--hero-h', (heroInner.offsetHeight + 1) + 'px');
     }
 
-    // Highlight the menu item of the section currently on screen
+       // Highlight the menu item of the section currently on screen
+    var lastActive = -1;
+    var menu = document.querySelector('.index');
     function setActive() {
       var current = 0;
       sections.forEach(function (sec, i) { if (sec.getBoundingClientRect().top < window.innerHeight * 0.35) current = i; });
       // At the very bottom of the page, highlight the last section
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections.length - 1;
       links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+      // Phones: the menu is a sideways row; slide it so the current section's item sits first
+      if (current !== lastActive) {
+        lastActive = current;
+        if (!wide.matches) {
+          var pad = parseFloat(getComputedStyle(menu).paddingLeft) || 0;
+          var shift = links[current].getBoundingClientRect().left - menu.getBoundingClientRect().left - pad;
+          menu.scrollBy({ left: shift, behavior: 'smooth' });
+        }
+      }
     }
 
     // ===== Header fold =====
