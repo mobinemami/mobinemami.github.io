@@ -100,26 +100,26 @@
     .hero-mark .ln {
       fill: none; stroke-width: 2.2; stroke-linecap: butt;
       stroke-dasharray: 1; stroke-dashoffset: 1;
-      animation: mark-draw .9s ease-out forwards; animation-delay: var(--d);
+      animation: mark-draw .7s ease-out forwards; animation-delay: calc(var(--d) * .77);
     }
-    .hero-mark .bg-lines .ln { stroke: #52626c; stroke-opacity: .35; stroke-width: 1; stroke-linecap: round; animation-duration: 1.3s; }
+    .hero-mark .bg-lines .ln { stroke: #52626c; stroke-opacity: .35; stroke-width: 1; stroke-linecap: round; animation-duration: 1s; }
     /* Plain paper behind each striped face, so the background lines don't show through it */
-    .hero-mark .base { fill: var(--paper); opacity: 0; animation: mark-show .3s ease forwards; animation-delay: var(--d); }
+    .hero-mark .base { fill: var(--paper); opacity: 0; animation: mark-show .3s ease forwards; animation-delay: calc(var(--d) * .77); }
     /* Step 2: the solid faces slide into place one by one, and the cube shape emerges */
     .hero-mark .pc {
       opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.9);
       transform-box: fill-box; transform-origin: center;
-      animation: mark-piece .55s cubic-bezier(.2, .8, .2, 1) forwards;
-      animation-delay: calc(1.3s + var(--i) * .14s);
+      animation: mark-piece .42s cubic-bezier(.2, .8, .2, 1) forwards;
+      animation-delay: calc(1s + var(--i) * .11s);
     }
     /* Step 4 (last): the vertical step rises out of the platform, just after the text has finished */
-    .hero-mark .step { transform: translateY(42px); animation: mark-rise .6s cubic-bezier(.2, .8, .2, 1) 2.4s forwards; }
+    .hero-mark .step { transform: translateY(42px); animation: mark-rise .45s cubic-bezier(.2, .8, .2, 1) 1.85s forwards; }
     /* Header text: each line fades in from the left while the shape builds; the last one finishes just after the shape */
-    .hero-text > * { opacity: 0; transform: translateX(-28px); animation: text-in 1.2s cubic-bezier(.2, .8, .2, 1) forwards; }
-    .hero-text > :nth-child(1) { animation-delay: .4s; }   /* name */
-    .hero-text > :nth-child(2) { animation-delay: .8s; }   /* job title */
-    .hero-text > :nth-child(3) { animation-delay: 1.2s; }  /* intro line */
-    .hero-text > :nth-child(4) { animation-delay: 1.65s; } /* email and buttons */
+    .hero-text > * { opacity: 0; transform: translateX(-28px); animation: text-in .9s cubic-bezier(.2, .8, .2, 1) forwards; }
+    .hero-text > :nth-child(1) { animation-delay: .3s; }   /* name */
+    .hero-text > :nth-child(2) { animation-delay: .6s; }   /* job title */
+    .hero-text > :nth-child(3) { animation-delay: .9s; }  /* intro line */
+    .hero-text > :nth-child(4) { animation-delay: 1.25s; } /* email and buttons */
     @keyframes mark-rise { to { transform: none; } }
     @keyframes text-in { to { opacity: 1; transform: none; } }
     @keyframes mark-draw { to { stroke-dashoffset: 0; } }
@@ -923,7 +923,7 @@
 
     // ===== Content fade-in: blocks fade in once as they come into view =====
     // Content visible on load waits for the header animation; later blocks fade in as you scroll to them
-    var INTRO_END = 2700; // milliseconds: about when the header animation is done
+    var INTRO_END = 2100; // milliseconds: about when the header animation is done
     var revealFrom = performance.now() + (introPlays ? INTRO_END : 0);
     if (!calm && 'IntersectionObserver' in window) {
       var blocks = document.querySelectorAll('.index, .section-head, .case, .source-note, .project, .sample, .writing-list, .about');
