@@ -146,6 +146,17 @@
       padding: var(--pad) clamp(1.5rem, 2.2vw, 2.4rem);
       background: var(--paper); border-right: 1px solid var(--line);
     }
+    /* ===== Header ⇄ sidebar handover, in three stages =====
+       Folding (scrolling down): 1) header text fades out, 2) header folds and the column moves up, 3) profile fades into the sidebar.
+       Opening (back at the top): the same stages in reverse. */
+    .hero { transition: grid-template-rows .6s cubic-bezier(.4, 0, .2, 1) .2s, border-color .3s ease .2s; }
+    .hero-inner { transition: opacity .45s ease .5s, transform .55s ease .5s; }
+    .rail-profile { transition: opacity .25s ease, transform .3s ease, grid-template-rows .55s cubic-bezier(.4, 0, .2, 1) .15s; }
+    .index { transition: margin .55s cubic-bezier(.4, 0, .2, 1) .15s, padding .55s cubic-bezier(.4, 0, .2, 1) .15s, border-color .25s ease; }
+    body.docked .hero { transition: grid-template-rows .65s cubic-bezier(.4, 0, .2, 1) .15s, border-color .3s ease .15s; }
+    body.docked .hero-inner { transition: opacity .3s ease, transform .45s ease; }
+    body.docked .rail-profile { transition: grid-template-rows .6s cubic-bezier(.4, 0, .2, 1) .3s, opacity .5s ease .65s, transform .6s ease .65s; }
+    body.docked .index { transition: margin .6s cubic-bezier(.4, 0, .2, 1) .3s, padding .6s cubic-bezier(.4, 0, .2, 1) .3s, border-color .4s ease .65s; }
     /* After the header folds away: the column can still scroll on very short screens, but never shows a scrollbar */
     body.docked .rail { overflow: auto; scrollbar-width: none; }
     body.docked .rail::-webkit-scrollbar { display: none; }
