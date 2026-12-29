@@ -95,11 +95,11 @@
     .hero-mark { width: clamp(15rem, 23vw, 22rem); height: auto; flex: none; }
     /* Animation, step 1: every line (background lines and stripes) draws itself separately, all at about the same time */
     .hero-mark .ln {
-      fill: none; stroke-width: 2.2; stroke-linecap: round;
+      fill: none; stroke-width: 2.2; stroke-linecap: butt;
       stroke-dasharray: 1; stroke-dashoffset: 1;
       animation: mark-draw .9s ease-out forwards; animation-delay: var(--d);
     }
-    .hero-mark .bg-lines .ln { stroke: #52626c; stroke-opacity: .35; stroke-width: 1; animation-duration: 1.3s; }
+    .hero-mark .bg-lines .ln { stroke: #52626c; stroke-opacity: .35; stroke-width: 1; stroke-linecap: round; animation-duration: 1.3s; }
     /* Plain paper behind each striped face, so the background lines don't show through it */
     .hero-mark .base { fill: var(--paper); opacity: 0; animation: mark-show .3s ease forwards; animation-delay: var(--d); }
     /* Step 2: the solid faces slide into place one by one, and the cube shape emerges */
@@ -282,48 +282,56 @@
         <div class="hero-inner">
           <!-- Abstract cubes: background lines and stripes draw in line by line, then the solid faces fill in -->
           <svg class="hero-mark" viewBox="22 -4 226 290" aria-hidden="true">
-            <!-- Thin vertical lines in the background -->
+            <defs>
+              <clipPath id="f-al"><path d="M70.00 110.00L35.36 90.00L35.36 130.00L70.00 150.00Z"/></clipPath>
+              <clipPath id="f-br"><path d="M139.28 110.00L139.28 150.00L173.92 130.00L173.92 90.00Z"/></clipPath>
+              <clipPath id="f-ct"><path d="M104.64 170.00L70.00 150.00L104.64 130.00L139.28 150.00Z"/></clipPath>
+            </defs>
+            <!-- Thin vertical lines in the background: same length, each one a step higher than the one before -->
             <g class="bg-lines">
-              <path class="ln" pathLength="1" style="--d:0.33s" d="M150 11.0V244.6"/>
-              <path class="ln" pathLength="1" style="--d:0.18s" d="M161 2.5V261.6"/>
-              <path class="ln" pathLength="1" style="--d:0.02s" d="M174 2.0V260.3"/>
-              <path class="ln" pathLength="1" style="--d:0.05s" d="M190 14.7V241.1"/>
-              <path class="ln" pathLength="1" style="--d:0.06s" d="M203 14.4V274.4"/>
-              <path class="ln" pathLength="1" style="--d:0.47s" d="M219 7.6V265.6"/>
-              <path class="ln" pathLength="1" style="--d:0.49s" d="M232 19.6V255.5"/>
+              <path class="ln" pathLength="1" style="--d:0.16s" d="M150 34.0V270.0"/>
+              <path class="ln" pathLength="1" style="--d:0.08s" d="M163 28.5V264.5"/>
+              <path class="ln" pathLength="1" style="--d:0.33s" d="M176 23.0V259.0"/>
+              <path class="ln" pathLength="1" style="--d:0.04s" d="M189 17.5V253.5"/>
+              <path class="ln" pathLength="1" style="--d:0.27s" d="M202 12.0V248.0"/>
+              <path class="ln" pathLength="1" style="--d:0.18s" d="M215 6.5V242.5"/>
+              <path class="ln" pathLength="1" style="--d:0.03s" d="M228 1.0V237.0"/>
             </g>
-            <!-- Left cube, left face: striped face, each stripe is its own line -->
+            <!-- Left cube, left face: no outline; the first and last stripes sit on the face edges -->
             <path class="base" style="--d:0.35s" d="M70.00 110.00L35.36 90.00L35.36 130.00L70.00 150.00Z"/>
-            <g class="stripes" stroke="#52626c">
-              <path class="ln" pathLength="1" style="--d:0.37s" d="M39.69 93.70L39.69 131.30"/>
-              <path class="ln" pathLength="1" style="--d:0.65s" d="M44.02 96.20L44.02 133.80"/>
-              <path class="ln" pathLength="1" style="--d:0.45s" d="M48.35 98.70L48.35 136.30"/>
-              <path class="ln" pathLength="1" style="--d:0.40s" d="M52.68 101.20L52.68 138.80"/>
-              <path class="ln" pathLength="1" style="--d:0.39s" d="M57.01 103.70L57.01 141.30"/>
-              <path class="ln" pathLength="1" style="--d:0.46s" d="M61.34 106.20L61.34 143.80"/>
-              <path class="ln" pathLength="1" style="--d:0.64s" d="M65.67 108.70L65.67 146.30"/>
+            <g class="stripes" stroke="#52626c" clip-path="url(#f-al)">
+              <path class="ln" pathLength="1" style="--d:0.53s" d="M36.46 87.64L36.46 133.64"/>
+              <path class="ln" pathLength="1" style="--d:0.36s" d="M41.09 90.31L41.09 136.31"/>
+              <path class="ln" pathLength="1" style="--d:0.50s" d="M45.73 92.99L45.73 138.99"/>
+              <path class="ln" pathLength="1" style="--d:0.37s" d="M50.36 95.66L50.36 141.66"/>
+              <path class="ln" pathLength="1" style="--d:0.38s" d="M55.00 98.34L55.00 144.34"/>
+              <path class="ln" pathLength="1" style="--d:0.50s" d="M59.63 101.01L59.63 147.01"/>
+              <path class="ln" pathLength="1" style="--d:0.64s" d="M64.27 103.69L64.27 149.69"/>
+              <path class="ln" pathLength="1" style="--d:0.39s" d="M68.90 106.36L68.90 152.36"/>
             </g>
-            <!-- Right cube, right face: striped face, each stripe is its own line -->
+            <!-- Right cube, right face: no outline; the first and last stripes sit on the face edges -->
             <path class="base" style="--d:0.45s" d="M139.28 110.00L139.28 150.00L173.92 130.00L173.92 90.00Z"/>
-            <g class="stripes" stroke="#481914">
-              <path class="ln" pathLength="1" style="--d:0.51s" d="M143.61 108.70L143.61 146.30"/>
-              <path class="ln" pathLength="1" style="--d:0.65s" d="M147.94 106.20L147.94 143.80"/>
-              <path class="ln" pathLength="1" style="--d:0.67s" d="M152.27 103.70L152.27 141.30"/>
-              <path class="ln" pathLength="1" style="--d:0.58s" d="M156.60 101.20L156.60 138.80"/>
-              <path class="ln" pathLength="1" style="--d:0.64s" d="M160.93 98.70L160.93 136.30"/>
-              <path class="ln" pathLength="1" style="--d:0.47s" d="M165.26 96.20L165.26 133.80"/>
-              <path class="ln" pathLength="1" style="--d:0.47s" d="M169.59 93.70L169.59 131.30"/>
+            <g class="stripes" stroke="#481914" clip-path="url(#f-br)">
+              <path class="ln" pathLength="1" style="--d:0.53s" d="M140.38 106.36L140.38 152.36"/>
+              <path class="ln" pathLength="1" style="--d:0.67s" d="M145.01 103.69L145.01 149.69"/>
+              <path class="ln" pathLength="1" style="--d:0.78s" d="M149.65 101.01L149.65 147.01"/>
+              <path class="ln" pathLength="1" style="--d:0.65s" d="M154.28 98.34L154.28 144.34"/>
+              <path class="ln" pathLength="1" style="--d:0.59s" d="M158.92 95.66L158.92 141.66"/>
+              <path class="ln" pathLength="1" style="--d:0.79s" d="M163.55 92.99L163.55 138.99"/>
+              <path class="ln" pathLength="1" style="--d:0.47s" d="M168.19 90.31L168.19 136.31"/>
+              <path class="ln" pathLength="1" style="--d:0.75s" d="M172.82 87.64L172.82 133.64"/>
             </g>
-            <!-- Bottom cube, top face: striped face, each stripe is its own line -->
+            <!-- Bottom cube, top face: no outline; the first and last stripes sit on the face edges -->
             <path class="base" style="--d:0.55s" d="M104.64 170.00L70.00 150.00L104.64 130.00L139.28 150.00Z"/>
-            <g class="stripes" stroke="#791f19">
-              <path class="ln" pathLength="1" style="--d:0.62s" d="M101.51 133.20L133.75 151.80"/>
-              <path class="ln" pathLength="1" style="--d:0.79s" d="M97.18 135.70L129.42 154.30"/>
-              <path class="ln" pathLength="1" style="--d:0.70s" d="M92.85 138.20L125.09 156.80"/>
-              <path class="ln" pathLength="1" style="--d:0.66s" d="M88.52 140.70L120.76 159.30"/>
-              <path class="ln" pathLength="1" style="--d:0.75s" d="M84.19 143.20L116.43 161.80"/>
-              <path class="ln" pathLength="1" style="--d:0.71s" d="M79.86 145.70L112.10 164.30"/>
-              <path class="ln" pathLength="1" style="--d:0.65s" d="M75.53 148.20L107.77 166.80"/>
+            <g class="stripes" stroke="#791f19" clip-path="url(#f-ct)">
+              <path class="ln" pathLength="1" style="--d:0.65s" d="M100.94 129.14L140.78 152.14"/>
+              <path class="ln" pathLength="1" style="--d:0.60s" d="M96.31 131.81L136.14 154.81"/>
+              <path class="ln" pathLength="1" style="--d:0.59s" d="M91.67 134.49L131.51 157.49"/>
+              <path class="ln" pathLength="1" style="--d:0.66s" d="M87.04 137.16L126.88 160.16"/>
+              <path class="ln" pathLength="1" style="--d:0.84s" d="M82.40 139.84L122.24 162.84"/>
+              <path class="ln" pathLength="1" style="--d:0.61s" d="M77.77 142.51L117.61 165.51"/>
+              <path class="ln" pathLength="1" style="--d:0.75s" d="M73.14 145.19L112.97 168.19"/>
+              <path class="ln" pathLength="1" style="--d:0.77s" d="M68.50 147.86L108.34 170.86"/>
             </g>
             <!-- Solid faces: slide in one by one after the lines -->
             <path class="pc" style="--i:0; --dx:0; --dy:-8px" d="M70.00 110.00L35.36 90.00L70.00 70.00L104.64 90.00Z" fill="#94c2d0"/> <!-- Left cube, top -->
