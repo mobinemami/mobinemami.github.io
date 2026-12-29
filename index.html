@@ -67,18 +67,32 @@
       box-shadow: 0 20px 60px -24px rgba(4, 15, 22, 0.18);
     }
 
+    /* ===== Intro header: full width at the top of the page ===== */
+    .hero {
+      grid-column: 1 / -1; padding: clamp(2.5rem, 6vw, 5.5rem) var(--pad) clamp(2.5rem, 5vw, 4.5rem);
+      border-bottom: 1px solid var(--line);
+    }
+    /* Moves left and fades as you scroll (set by the script at the bottom) */
+    .hero-inner { max-width: 50rem; will-change: transform, opacity; }
+    .hero h1 { font-size: clamp(2.8rem, 6vw, 4.8rem); line-height: 1.02; letter-spacing: -0.055em; }
+    .hero .role { margin-top: .7rem; font-size: clamp(1.1rem, 1.8vw, 1.4rem); }
+    .hero .intro { margin-top: 1.3rem; max-width: 44ch; font-size: clamp(1.05rem, 1.5vw, 1.25rem); color: var(--body); }
+    .hero .contacts { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
+    .hero .profile-links { margin-top: 0; }
+
     /* ===== Left column ===== */
     .rail {
       position: sticky; top: .5rem; max-height: calc(100dvh - 1rem); overflow: auto;
       padding: var(--pad) clamp(1.5rem, 2.2vw, 2.4rem);
     }
-    /* Monogram: initials in a red rounded square */
-    .monogram {
-      display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 1rem;
-      background: var(--accent); color: #fff; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.04em;
-      box-shadow: 0 10px 20px -10px var(--accent);
+    .rail-name { font-size: clamp(1.8rem, 2.4vw, 2.2rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.045em; }
+    /* Profile in the sidebar: hidden while the intro header is on screen, slides in after it scrolls away */
+    .rail-profile {
+      display: grid; grid-template-rows: 0fr; opacity: 0; transform: translateX(-16px);
+      transition: grid-template-rows .45s ease, opacity .35s ease, transform .45s ease;
     }
-    .rail h1 { margin-top: 1.8rem; font-size: clamp(2rem, 2.6vw, 2.5rem); line-height: 1.1; letter-spacing: -0.045em; }
+    .rail-profile > div { overflow: hidden; min-height: 0; }
+    body.docked .rail-profile { grid-template-rows: 1fr; opacity: 1; transform: none; }
     .role { margin-top: .45rem; color: var(--accent); font-weight: 600; font-size: 1.02rem; }
     .contacts { margin-top: 1.4rem; }
     .email-row { display: flex; align-items: center; gap: .25rem; position: relative; }
@@ -94,7 +108,8 @@
     .profile-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
 
     /* Section menu */
-    .index { display: grid; gap: .25rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+    .index { display: grid; gap: .25rem; border-top: 1px solid transparent; transition: margin .45s ease, padding .45s ease, border-color .45s ease; }
+    body.docked .index { margin-top: 2rem; padding-top: 1.5rem; border-top-color: var(--line); }
     .index a {
       display: flex; align-items: center; gap: .8rem; padding: .7rem .9rem; border-radius: .95rem;
       color: var(--body); font-size: .97rem; transition: background .15s, color .15s;
@@ -186,16 +201,19 @@
     /* Tablets and phones: the left column moves to the top and the menu becomes a row */
     @media (max-width: 62rem) {
       .portfolio { grid-template-columns: 1fr; width: 100%; margin: 0; border: 0; border-radius: 0; }
-      .rail { position: static; max-height: none; padding-bottom: 1rem; }
+      .rail { position: sticky; top: 0; z-index: 5; max-height: none; padding: 0; background: var(--paper); }
+      /* On phones the intro header stays, so the sidebar profile is not needed */
+      .rail-profile { display: none; }
+      body.docked .index { margin-top: 0; padding-top: .6rem; border-top-color: transparent; }
       .index {
         position: sticky; top: 0; display: flex; overflow-x: auto; gap: .35rem;
-        margin: 1.5rem calc(-1 * var(--pad)) 0; padding: .6rem var(--pad);
+        padding: .6rem var(--pad); border-bottom: 1px solid var(--line);
         background: var(--paper); scrollbar-width: none; z-index: 5;
       }
       .index::-webkit-scrollbar { display: none; }
       .index a { white-space: nowrap; padding: .55rem .8rem; }
       .index a.active::after { display: none; }
-      main { border-left: 0; border-top: 1px solid var(--line); }
+      main { border-left: 0; }
       .cases { grid-template-columns: 1fr; }
       .project { grid-template-columns: 1fr; }
       .project-art { max-width: 24rem; }
@@ -206,12 +224,12 @@
 
   <div class="portfolio">
 
-    <!-- ================= LEFT COLUMN: profile and section menu ================= -->
-    <div class="rail">
-      <header>
-        <span class="monogram" aria-hidden="true">ME</span>
+    <!-- ================= INTRO HEADER: full width at the top ================= -->
+    <header class="hero">
+      <div class="hero-inner">
         <h1>Mobin Emami</h1>
         <p class="role">SEO &amp; Digital Marketing Specialist</p>
+        <p class="intro">I grow organic traffic and turn it into leads, from site structure and content to speed, tracking and conversion.</p>
 
         <div class="contacts">
           <div class="email-row">
@@ -225,7 +243,6 @@
             </button>
             <span class="notice" role="status"></span>
           </div>
-
           <div class="profile-links">
             <a class="button dark" href="https://www.linkedin.com/in/mobin-emami-19ba61303/">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
@@ -238,7 +255,40 @@
             </a>
           </div>
         </div>
-      </header>
+      </div>
+    </header>
+
+    <!-- ================= LEFT COLUMN: sticky sidebar ================= -->
+    <div class="rail">
+      <!-- Compact profile: appears once the intro header has scrolled away -->
+      <div class="rail-profile" aria-hidden="true">
+        <div>
+          <p class="rail-name">Mobin Emami</p>
+          <p class="role">SEO &amp; Digital Marketing Specialist</p>
+          <div class="contacts">
+            <div class="email-row">
+              <a href="mailto:mobinemamy@gmail.com" tabindex="-1">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                mobinemamy@gmail.com
+              </a>
+              <button class="copy" type="button" tabindex="-1" aria-label="Copy email address" title="Copy email address" data-copy="mobinemamy@gmail.com">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+              </button>
+              <span class="notice" role="status"></span>
+            </div>
+            <div class="profile-links">
+              <a class="button dark" href="https://www.linkedin.com/in/mobin-emami-19ba61303/" tabindex="-1">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
+                LinkedIn
+              </a>
+              <a class="button" href="resume.pdf" download tabindex="-1">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+                Resume
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <!-- Menu: highlights the section currently on screen -->
       <nav class="index" aria-label="Portfolio sections">
@@ -540,8 +590,29 @@
       if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = sections.length - 1;
       links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
     }
-    window.addEventListener('scroll', setActive, { passive: true });
-    setActive();
+    // Intro header: slides left and fades while scrolling; once it is gone, the sidebar profile appears
+    var hero = document.querySelector('.hero');
+    var heroInner = document.querySelector('.hero-inner');
+    var wide = window.matchMedia('(min-width: 62.01rem)');
+    function onScroll() {
+      setActive();
+      var h = hero.offsetHeight;
+      var progress = Math.min(Math.max(window.scrollY / h, 0), 1);
+      if (wide.matches) {
+        heroInner.style.transform = 'translateX(' + (-progress * 60) + 'px)';
+        heroInner.style.opacity = 1 - progress * 0.9;
+      } else {
+        heroInner.style.transform = ''; heroInner.style.opacity = '';
+      }
+      var docked = hero.getBoundingClientRect().bottom < 120;
+      document.body.classList.toggle('docked', docked);
+      // Sidebar copies of the links become clickable only when visible
+      document.querySelectorAll('.rail-profile a, .rail-profile button').forEach(function (el) { el.tabIndex = docked ? 0 : -1; });
+      document.querySelector('.rail-profile').setAttribute('aria-hidden', docked ? 'false' : 'true');
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
   </script>
 
 </body>
