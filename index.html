@@ -770,18 +770,49 @@
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections.length - 1;
       links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
     }
+    // Fold the intro header away after a bit of scrolling, and open it again with a bit of extra scrolling up at the top
+    var DOCK_AT = 100;      // pixels to scroll down before the header folds away
+    var UNDOCK_PULL = 80;   // pixels of extra scrolling up, once at the very top, before the header opens again
+    var pull = 0, restTimer = null;
+    var topSince = 0;       // when the page last arrived at the very top (0 = not at the top)
 
-    // Fold the intro header away once the page is scrolled, and open it again at the top
-    function setDocked() {
-      var docked = document.body.classList.contains('docked');
-      if (!wide.matches) docked = false;
-      else if (window.scrollY > 40) docked = true;
-      else if (window.scrollY < 4) docked = false;
+    function applyDocked(docked) {
       document.body.classList.toggle('docked', docked);
       // The sidebar copies of the links are clickable only while visible
       profile.setAttribute('aria-hidden', docked ? 'false' : 'true');
       profile.querySelectorAll('a, button').forEach(function (el) { el.tabIndex = docked ? 0 : -1; });
     }
+
+    function setDocked() {
+      var docked = document.body.classList.contains('docked');
+      if (!wide.matches) docked = false;
+      else if (window.scrollY > DOCK_AT) docked = true;
+      if (window.scrollY > 4) { pull = 0; topSince = 0; }
+      else if (!topSince) topSince = performance.now();
+      applyDocked(docked);
+      // Backup for keyboard or scrollbar users: resting at the top for a moment opens the header too
+      clearTimeout(restTimer);
+      if (docked && window.scrollY < 4) restTimer = setTimeout(function () { pull = 0; applyDocked(false); }, 1200);
+    }
+
+    // Counts the extra upward scrolling once the page is already resting at the top
+    // (the scroll that brings you to the top doesn't count, only what comes after it)
+    function pullUp(amount) {
+      if (!document.body.classList.contains('docked') || !topSince || performance.now() - topSince < 150) return;
+      pull += amount;
+      if (pull >= UNDOCK_PULL) { pull = 0; clearTimeout(restTimer); applyDocked(false); }
+    }
+    window.addEventListener('wheel', function (e) {
+      if (e.deltaY < 0) pullUp(-e.deltaY * (e.deltaMode === 1 ? 16 : 1));
+    }, { passive: true });
+    var touchY = null;
+    window.addEventListener('touchstart', function (e) { touchY = e.touches[0].clientY; }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+      var y = e.touches[0].clientY;
+      if (touchY !== null && y > touchY) pullUp(y - touchY);
+      touchY = y;
+    }, { passive: true });
+
 
     function update() { setDocked(); setActive(); }
     window.addEventListener('scroll', update, { passive: true });
