@@ -8,44 +8,47 @@
   <meta name="description" content="SEO portfolio of Mobin Emami: case studies in organic growth, lead generation, technical SEO and site launches.">
   <!-- Tells search engines not to list this page or follow its links -->
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#e8edf4">
+  <meta name="theme-color" content="#f2eee8">
 
   <style>
-    /* ===== Colors and sizes (navy palette) ===== */
+    /* ===== Colors and sizes (palette: #081A33, #163A63, #3F6C9B, #B55239, #F2EEE8) ===== */
     :root {
-      --ink: #0f1b2d;       /* headings */
-      --navy: #1b2f52;      /* main navy: buttons, logo shape, active states */
-      --accent: #2c4a7a;    /* lighter navy: job title, icons, links */
-      --body: #3c4858;      /* paragraph text */
-      --muted: #6b7789;     /* labels and small notes */
-      --paper: #fbfcfe;     /* inside the main frame */
-      --outside: #e8edf4;   /* around the main frame */
+      --ink: #081a33;       /* headings */
+      --navy: #163a63;      /* buttons, title icons, active menu item */
+      --blue: #3f6c9b;      /* icons, links, illustrations */
+      --brick: #b55239;     /* small accents: job title, check marks */
+      --body: #34404f;      /* paragraph text */
+      --muted: #6e7580;     /* labels and small notes */
+      --outside: #f2eee8;   /* around the frame */
+      --paper: #fbf9f6;     /* inside the frame */
       --card: #ffffff;      /* cards */
-      --soft: #eef2f8;      /* light navy tint: icon badges, hover states */
-      --line: #e1e7f0;      /* borders and dividers */
-      --shadow: 0 1px 2px rgba(15, 27, 45, 0.04), 0 8px 20px -10px rgba(15, 27, 45, 0.14);
-      --shadow-hover: 0 2px 4px rgba(15, 27, 45, 0.06), 0 16px 32px -12px rgba(15, 27, 45, 0.22);
-      --rail: clamp(18rem, 24vw, 22rem);   /* width of the left column */
-      --pad: clamp(1.5rem, 3vw, 3.25rem);  /* inner spacing of the right column */
-      --gap: clamp(.75rem, 1.6vw, 1.5rem); /* space between the frame and the window edge */
+      --soft: #e9eef4;      /* light blue tint: icon badges, hover states */
+      --line: #e6e0d7;      /* borders and dividers */
+      --shadow: 0 1px 2px rgba(8, 26, 51, 0.04), 0 8px 20px -10px rgba(8, 26, 51, 0.14);
+      --shadow-hover: 0 2px 4px rgba(8, 26, 51, 0.06), 0 16px 32px -12px rgba(8, 26, 51, 0.22);
+      --rail: clamp(18rem, 24vw, 22rem);    /* width of the left column */
+      --pad: clamp(1.5rem, 3vw, 3.25rem);   /* inner spacing */
+      --pad-x: clamp(2.5rem, 4.5vw, 4rem);  /* side spacing of the right column (room for the background dots) */
+      --gap: clamp(.75rem, 1.6vw, 1.5rem);  /* space between the frame and the window edge */
+      --edge: 5px;                          /* white border of the frame */
+      --side: max(var(--gap), (100% - 92rem) / 2); /* frame distance from the left/right window edge */
+      --hero-h: 0px;                        /* height of the intro header, set by the script */
     }
 
     /* ===== Base ===== */
     * { box-sizing: border-box; }
-    html, body { height: 100%; }
+    html { background: var(--outside); scroll-behavior: smooth; scroll-padding-top: calc(var(--gap) + var(--edge) + 1.5rem); }
     body, h1, h2, h3, p, ul { margin: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       color: var(--ink); line-height: 1.55; letter-spacing: -0.01em;
       -webkit-font-smoothing: antialiased;
-      background: var(--outside);
-      overflow: hidden; /* the page itself does not scroll on desktop; only the right column does */
     }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
     svg { display: block; flex: none; }
-    ::selection { background: #cfdbee; color: var(--ink); }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    ::selection { background: #d5e0ec; color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
     /* Default style for line icons */
     .icon { width: 1.25rem; height: 1.25rem; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -60,18 +63,24 @@
     .button:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
     .button .icon { width: 1.05rem; height: 1.05rem; }
 
-    /* ===== Page frame: a fixed box that fills the window ===== */
-    .portfolio {
-      display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
-      width: min(100% - 2 * var(--gap), 92rem); height: calc(100dvh - 2 * var(--gap)); margin: var(--gap) auto;
-      background: var(--paper); border: 5px solid #fff; border-radius: 2rem; overflow: hidden;
-      box-shadow: 0 20px 60px -24px rgba(15, 27, 45, 0.25);
+    /* ===== Fixed frame =====
+       The frame stays in place. The page itself scrolls (scrollbar on the far right),
+       and the right column moves inside the frame's open area.
+       The second shadow paints the area outside the frame, which hides content scrolling past its edges. */
+    .frame {
+      position: fixed; z-index: 10; top: var(--gap); bottom: var(--gap); left: 0; right: 0; margin: 0 auto;
+      width: min(100% - 2 * var(--gap), 92rem);
+      border: var(--edge) solid #fff; border-radius: 2rem; overflow: hidden; pointer-events: none;
+      box-shadow: 0 20px 60px -24px rgba(8, 26, 51, 0.28), 0 0 0 200vmax var(--outside);
     }
+    /* Header across the top, left column below it; the bottom-right area stays open to show the content */
+    .shell { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 100%; }
 
-    /* ===== Intro header: across the top; folds away once you start scrolling ===== */
+    /* ===== Intro header: folds away once you start scrolling ===== */
     .hero {
-      grid-column: 1 / -1; display: grid; grid-template-rows: 1fr;
-      border-bottom: 1px solid var(--line); transition: grid-template-rows .5s ease;
+      grid-column: 1 / -1; display: grid; grid-template-rows: 1fr; pointer-events: auto;
+      background: var(--paper); border-bottom: 1px solid var(--line);
+      transition: grid-template-rows .5s ease, border-color .5s ease;
     }
     .hero-wrap { overflow: hidden; min-height: 0; }
     .hero-inner {
@@ -79,10 +88,10 @@
       padding: clamp(2rem, 4.5vw, 4rem) var(--pad);
       transition: transform .5s ease, opacity .35s ease;
     }
-    body.docked .hero { grid-template-rows: 0fr; }
+    body.docked .hero { grid-template-rows: 0fr; border-bottom-color: transparent; }
     body.docked .hero-inner { transform: translateX(-48px); opacity: 0; }
-    /* Shape on the left: rising bars for growth */
-    .hero-mark { width: clamp(5.5rem, 9vw, 8rem); height: auto; filter: drop-shadow(0 14px 22px rgba(27, 47, 82, 0.28)); }
+    /* Abstract shape on the left of the header */
+    .hero-mark { width: clamp(5.5rem, 9vw, 8rem); height: auto; }
     .hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: 1.02; letter-spacing: -0.055em; }
     .hero .role { margin-top: .55rem; font-size: clamp(1.1rem, 1.7vw, 1.35rem); }
     .hero .intro { margin-top: 1rem; max-width: 46ch; font-size: clamp(1rem, 1.4vw, 1.15rem); color: var(--body); }
@@ -90,7 +99,11 @@
     .hero .profile-links { margin-top: 0; }
 
     /* ===== Left column ===== */
-    .rail { overflow: auto; padding: var(--pad) clamp(1.5rem, 2.2vw, 2.4rem); min-height: 0; height: 100%; }
+    .rail {
+      pointer-events: auto; overflow: auto; min-height: 0;
+      padding: var(--pad) clamp(1.5rem, 2.2vw, 2.4rem);
+      background: var(--paper); border-right: 1px solid var(--line);
+    }
     .rail-name { font-size: clamp(1.7rem, 2.3vw, 2.1rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.045em; }
     /* Profile in the sidebar: hidden while the intro header is open, slides in once it folds away */
     .rail-profile {
@@ -99,13 +112,13 @@
     }
     .rail-profile > div { overflow: hidden; min-height: 0; }
     body.docked .rail-profile { grid-template-rows: 1fr; opacity: 1; transform: none; }
-    .role { margin-top: .45rem; color: var(--accent); font-weight: 600; font-size: 1rem; }
+    .role { margin-top: .45rem; color: var(--brick); font-weight: 600; font-size: 1rem; }
     .contacts { margin-top: 1.4rem; }
     .email-row { display: flex; align-items: center; gap: .25rem; position: relative; }
     .email-row a { display: flex; align-items: center; gap: .5rem; font-size: .94rem; font-weight: 500; }
-    .email-row a:hover { color: var(--accent); }
+    .email-row a:hover { color: var(--blue); }
     .copy { padding: .45rem; border-radius: .6rem; color: var(--muted); }
-    .copy:hover { color: var(--accent); background: var(--soft); }
+    .copy:hover { color: var(--blue); background: var(--soft); }
     .copy .icon { width: 1rem; height: 1rem; }
     .notice:not(:empty) {
       position: absolute; right: 0; bottom: 110%; padding: .3rem .65rem; border-radius: .5rem;
@@ -120,24 +133,24 @@
       display: flex; align-items: center; gap: .8rem; padding: .7rem .9rem; border-radius: .95rem;
       color: var(--body); font-size: .97rem; transition: background .15s, color .15s;
     }
-    .index a:hover { color: var(--accent); background: var(--soft); }
+    .index a:hover { color: var(--navy); background: var(--soft); }
     .index a.active { color: #fff; background: var(--navy); box-shadow: var(--shadow); font-weight: 600; }
 
-    /* ===== Right column: the only part that scrolls ===== */
+    /* ===== Right column: scrolls with the page, shown through the frame's open area ===== */
     main {
-      border-left: 1px solid var(--line); padding: var(--pad); min-width: 0; min-height: 0; height: 100%;
-      overflow-y: auto; scroll-behavior: smooth; scroll-padding-top: 1.5rem; overscroll-behavior: contain;
-      /* Decorative background (background.svg next to index.html), scrolls with the sections */
-      /* 118% wide so the dots and circles of background.svg sit in the side margins, not behind the text */
-      background: url("background.svg") top center / 118% auto repeat-y;
-      background-attachment: local;
+      display: block; min-width: 0;
+      margin-left: calc(var(--side) + var(--edge) + var(--rail));
+      margin-right: calc(var(--side) + var(--edge));
+      padding: calc(var(--gap) + var(--edge) + var(--hero-h) + var(--pad)) var(--pad-x) calc(var(--gap) + var(--edge) + var(--pad));
+      /* Decorative background (background.svg next to index.html); only in this column */
+      background: var(--paper) url("background.svg") top center / 100% auto repeat-y;
     }
     section + section { margin-top: 4rem; }
     .section-head { margin-bottom: 1.6rem; }
     /* Section title: icon, text, then a thin line to the right */
     h2 { display: flex; align-items: center; gap: .9rem; font-size: clamp(1.75rem, 2.5vw, 2.3rem); line-height: 1.15; letter-spacing: -0.045em; }
     h2::after { content: ""; flex: 1; height: 1px; background: var(--line); margin-left: .4rem; }
-    .h2-icon { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: .95rem; background: var(--navy); color: #fff; box-shadow: 0 8px 16px -8px rgba(27, 47, 82, 0.55); }
+    .h2-icon { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: .95rem; background: var(--navy); color: #fff; box-shadow: 0 8px 16px -8px rgba(22, 58, 99, 0.55); }
     .h2-icon .icon { width: 1.4rem; height: 1.4rem; }
     .section-head p { margin-top: .8rem; color: var(--body); }
     h3 { line-height: 1.25; letter-spacing: -0.03em; }
@@ -152,15 +165,15 @@
     /* Cover: tinted box with a small illustration of each result */
     .cover {
       position: relative; display: grid; place-items: center; aspect-ratio: 2; border-radius: 1.1rem; overflow: hidden;
-      background: linear-gradient(135deg, #e9eff8, #d6e0ef);
+      background: linear-gradient(135deg, #e8eef5, #d3deeb);
     }
     /* Faint dot grid on every cover */
     .cover::before {
       content: ""; position: absolute; inset: 0; opacity: .55;
-      background-image: radial-gradient(rgba(27, 47, 82, 0.22) .8px, transparent 1px); background-size: 12px 12px;
+      background-image: radial-gradient(rgba(22, 58, 99, 0.22) .8px, transparent 1px); background-size: 12px 12px;
     }
-    .cover.alt { background: linear-gradient(135deg, #f2f4f7, #e2e6ec); }
-    .cover svg { position: relative; width: 84%; max-width: 26rem; filter: drop-shadow(0 8px 12px rgba(15, 27, 45, 0.1)); }
+    .cover.alt { background: linear-gradient(135deg, #f6f2ec, #e8e0d4); }
+    .cover svg { position: relative; width: 84%; max-width: 26rem; filter: drop-shadow(0 8px 12px rgba(8, 26, 51, 0.1)); }
     .case-copy { padding: 1.2rem 1rem 1.1rem; }
     .case-label { font-size: .82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
     .case h3 { font-size: clamp(1.2rem, 1.6vw, 1.45rem); margin: .5rem 0 .6rem; }
@@ -172,14 +185,14 @@
     .project { display: grid; grid-template-columns: 1fr 1fr; align-items: center; overflow: hidden; position: relative; }
     .project-copy { padding: clamp(1.5rem, 3vw, 2.75rem); }
     .project h3 { font-size: clamp(1.45rem, 2vw, 1.9rem); }
-    .project h3 a:hover { color: var(--accent); }
+    .project h3 a:hover { color: var(--blue); }
     .project p { margin-top: .8rem; color: var(--body); max-width: 40ch; }
     .project-art { width: 100%; max-width: 30rem; margin: 0 auto; padding: 1rem; }
 
     /* ===== Planning samples ===== */
     .planning-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 1.6vw, 1.5rem); }
     .sample { padding: 1.6rem; }
-    .badge { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 1rem; background: var(--soft); color: var(--accent); }
+    .badge { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 1rem; background: var(--soft); color: var(--blue); }
     .badge .icon { width: 1.5rem; height: 1.5rem; }
     .sample h3 { margin: 1.3rem 0 .7rem; font-size: 1.18rem; }
     .sample p { color: var(--body); }
@@ -192,7 +205,7 @@
     .writing-list p { margin-top: .3rem; color: var(--body); }
     /* Makes the whole row clickable */
     .writing-list a::after { content: ""; position: absolute; inset: 0; }
-    .writing-list li:hover h3 { color: var(--accent); }
+    .writing-list li:hover h3 { color: var(--blue); }
     .go { margin-left: auto; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--paper); border: 1px solid var(--line); transition: background .2s, color .2s; }
     .writing-list li:hover .go { background: var(--navy); color: #fff; border-color: var(--navy); }
 
@@ -210,13 +223,13 @@
       .sample .badge { grid-row: span 2; }
       .sample h3 { margin: 0; }
     }
-    /* Tablets and phones: normal page scrolling, the menu becomes a row of tabs */
+    /* Tablets and phones: no fixed frame; a normal page with the menu as a row of tabs */
     @media (max-width: 62rem) {
-      body { overflow: auto; }
-      .portfolio { display: block; width: 100%; height: auto; margin: 0; border: 0; border-radius: 0; overflow: visible; }
+      html { background: var(--paper); scroll-padding-top: 4.5rem; }
+      .frame, .shell { display: contents; }
       .hero-inner { flex-direction: column; align-items: flex-start; }
       .hero-mark { width: 4.5rem; }
-      .rail { position: sticky; top: 0; z-index: 5; height: auto; overflow: visible; padding: 0; background: var(--paper); }
+      .rail { position: sticky; top: 0; z-index: 5; overflow: visible; padding: 0; border-right: 0; }
       .rail-profile { display: none; }
       .index {
         display: flex; overflow-x: auto; gap: .35rem; padding: .6rem var(--pad);
@@ -224,7 +237,7 @@
       }
       .index::-webkit-scrollbar { display: none; }
       .index a { white-space: nowrap; padding: .55rem .8rem; }
-      main { border-left: 0; height: auto; overflow: visible; }
+      main { margin: 0; padding: var(--pad) 1.75rem; }
       .cases { grid-template-columns: 1fr; }
       .project { grid-template-columns: 1fr; }
       .project-art { max-width: 24rem; }
@@ -235,18 +248,19 @@
 </head>
 <body>
 
-  <div class="portfolio">
+  <!-- Fixed frame: intro header and left column. Only the page behind it scrolls. -->
+  <div class="frame">
+  <div class="shell">
 
     <!-- ================= INTRO HEADER ================= -->
     <header class="hero">
       <div class="hero-wrap">
         <div class="hero-inner">
-          <!-- Rising bars: growth, the core of the work -->
-          <svg class="hero-mark" viewBox="0 0 120 120" aria-hidden="true">
-            <rect width="120" height="120" rx="30" fill="#1b2f52"/>
-            <rect x="27" y="68" width="16" height="26" rx="5" fill="#4a6ba3"/>
-            <rect x="52" y="50" width="16" height="44" rx="5" fill="#8aa6d4"/>
-            <rect x="77" y="30" width="16" height="64" rx="5" fill="#ffffff"/>
+          <!-- Abstract shape: rounded leaf form with a brick quarter and a blue circle -->
+          <svg class="hero-mark" viewBox="0 0 140 140" aria-hidden="true">
+            <path d="M0 140V70A70 70 0 0 1 70 0h70v70a70 70 0 0 1-70 70z" fill="#163a63"/>
+            <path d="M70 140V70h70a70 70 0 0 1-70 70z" fill="#b55239"/>
+            <circle cx="70" cy="70" r="26" fill="#3f6c9b"/>
           </svg>
 
           <div class="hero-text">
@@ -340,7 +354,10 @@
       </nav>
     </div>
 
-    <!-- ================= RIGHT COLUMN: scrolls inside the frame ================= -->
+  </div>
+  </div>
+
+    <!-- ================= RIGHT COLUMN: scrolls with the page, seen through the frame ================= -->
     <main>
 
       <!-- ===== Case studies ===== -->
@@ -361,11 +378,11 @@
             <div class="cover">
               <svg viewBox="0 0 320 150" aria-hidden="true">
                 <rect x="10" y="10" width="300" height="130" rx="16" fill="#fff"/>
-                <text x="34" y="54" font-size="28" font-weight="800" fill="#1b2f52" font-family="inherit">3 → 80</text>
-                <text x="34" y="76" font-size="13" fill="#6b7789" font-family="inherit">daily organic clicks</text>
-                <path d="M34 120 C90 116 110 104 150 106 S210 80 240 64 S270 40 286 30" fill="none" stroke="#2c4a7a" stroke-width="3.5" stroke-linecap="round"/>
-                <circle cx="286" cy="30" r="5" fill="#fff" stroke="#2c4a7a" stroke-width="3"/>
-                <circle cx="34" cy="120" r="4" fill="#fff" stroke="#2c4a7a" stroke-width="3"/>
+                <text x="34" y="54" font-size="28" font-weight="800" fill="#163a63" font-family="inherit">3 → 80</text>
+                <text x="34" y="76" font-size="13" fill="#6e7580" font-family="inherit">daily organic clicks</text>
+                <path d="M34 120 C90 116 110 104 150 106 S210 80 240 64 S270 40 286 30" fill="none" stroke="#3f6c9b" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="286" cy="30" r="5" fill="#fff" stroke="#3f6c9b" stroke-width="3"/>
+                <circle cx="34" cy="120" r="4" fill="#fff" stroke="#3f6c9b" stroke-width="3"/>
               </svg>
             </div>
             <div class="case-copy">
@@ -383,14 +400,14 @@
             <div class="cover alt">
               <svg viewBox="0 0 320 150" aria-hidden="true">
                 <rect x="10" y="10" width="300" height="130" rx="16" fill="#fff"/>
-                <text x="34" y="54" font-size="26" font-weight="800" fill="#1b2f52" font-family="inherit">60 requests</text>
-                <text x="34" y="76" font-size="13" fill="#6b7789" font-family="inherit">in 2 months, no paid ads</text>
+                <text x="34" y="54" font-size="26" font-weight="800" fill="#163a63" font-family="inherit">60 requests</text>
+                <text x="34" y="76" font-size="13" fill="#6e7580" font-family="inherit">in 2 months, no paid ads</text>
                 <!-- Mini quote form fields and an envelope with a check mark -->
-                <rect x="34" y="92" width="130" height="10" rx="5" fill="#e1e7f0"/>
-                <rect x="34" y="110" width="96" height="10" rx="5" fill="#e1e7f0"/>
-                <rect x="206" y="40" width="80" height="58" rx="8" fill="#eef2f8" stroke="#2c4a7a" stroke-width="2"/>
-                <path d="M206 46l40 26 40-26" fill="none" stroke="#2c4a7a" stroke-width="2"/>
-                <circle cx="282" cy="40" r="13" fill="#1b2f52"/>
+                <rect x="34" y="92" width="130" height="10" rx="5" fill="#e3e9f1"/>
+                <rect x="34" y="110" width="96" height="10" rx="5" fill="#e3e9f1"/>
+                <rect x="206" y="40" width="80" height="58" rx="8" fill="#e9eef4" stroke="#3f6c9b" stroke-width="2"/>
+                <path d="M206 46l40 26 40-26" fill="none" stroke="#3f6c9b" stroke-width="2"/>
+                <circle cx="282" cy="40" r="13" fill="#b55239"/>
                 <path d="M276 40l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
@@ -408,13 +425,13 @@
             <div class="cover alt">
               <svg viewBox="0 0 320 150" aria-hidden="true">
                 <rect x="10" y="10" width="300" height="130" rx="16" fill="#fff"/>
-                <text x="34" y="62" font-size="13" fill="#6b7789" font-family="inherit">Mobile PageSpeed</text>
-                <text x="34" y="90" font-size="20" font-weight="800" fill="#1b2f52" font-family="inherit">78–90 → 99–100</text>
+                <text x="34" y="62" font-size="13" fill="#6e7580" font-family="inherit">Mobile PageSpeed</text>
+                <text x="34" y="90" font-size="20" font-weight="800" fill="#163a63" font-family="inherit">78–90 → 99–100</text>
                 <!-- Gauge with the needle near the top of the scale -->
-                <path d="M222 112a36 36 0 0 1 72 0" fill="none" stroke="#e1e7f0" stroke-width="8" stroke-linecap="round"/>
-                <path d="M222 112a36 36 0 0 1 66.5-19" fill="none" stroke="#2c4a7a" stroke-width="8" stroke-linecap="round"/>
-                <path d="M258 112l20-19" stroke="#0f1b2d" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="258" cy="112" r="5.5" fill="#0f1b2d"/>
+                <path d="M222 112a36 36 0 0 1 72 0" fill="none" stroke="#e3e9f1" stroke-width="8" stroke-linecap="round"/>
+                <path d="M222 112a36 36 0 0 1 66.5-19" fill="none" stroke="#3f6c9b" stroke-width="8" stroke-linecap="round"/>
+                <path d="M258 112l20-19" stroke="#081a33" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="258" cy="112" r="5.5" fill="#081a33"/>
               </svg>
             </div>
             <div class="case-copy">
@@ -431,18 +448,18 @@
             <div class="cover">
               <svg viewBox="0 0 320 150" aria-hidden="true">
                 <rect x="10" y="10" width="300" height="130" rx="16" fill="#fff"/>
-                <text x="34" y="50" font-size="13" fill="#6b7789" font-family="inherit">~1,650 keywords</text>
-                <text x="34" y="80" font-size="21" font-weight="800" fill="#1b2f52" font-family="inherit">→ 100+ pages</text>
+                <text x="34" y="50" font-size="13" fill="#6e7580" font-family="inherit">~1,650 keywords</text>
+                <text x="34" y="80" font-size="21" font-weight="800" fill="#163a63" font-family="inherit">→ 100+ pages</text>
                 <!-- Keyword lines on the left -->
-                <rect x="34" y="98" width="70" height="7" rx="3.5" fill="#e1e7f0"/>
-                <rect x="34" y="112" width="52" height="7" rx="3.5" fill="#e1e7f0"/>
+                <rect x="34" y="98" width="70" height="7" rx="3.5" fill="#e3e9f1"/>
+                <rect x="34" y="112" width="52" height="7" rx="3.5" fill="#e3e9f1"/>
                 <!-- Arrow into a grid of pages -->
-                <path d="M200 70h16m-6-6 6 6-6 6" fill="none" stroke="#2c4a7a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <g fill="#eef2f8" stroke="#2c4a7a" stroke-width="1.5">
+                <path d="M200 70h16m-6-6 6 6-6 6" fill="none" stroke="#3f6c9b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <g fill="#e9eef4" stroke="#3f6c9b" stroke-width="1.5">
                   <rect x="228" y="34" width="26" height="32" rx="4"/><rect x="260" y="34" width="26" height="32" rx="4"/>
                   <rect x="228" y="72" width="26" height="32" rx="4"/><rect x="260" y="72" width="26" height="32" rx="4"/>
                 </g>
-                <g stroke="#2c4a7a" stroke-width="1.5" stroke-linecap="round">
+                <g stroke="#3f6c9b" stroke-width="1.5" stroke-linecap="round">
                   <path d="M234 44h14M234 50h10M266 44h14M266 50h10M234 82h14M234 88h10M266 82h14M266 88h10"/>
                 </g>
               </svg>
@@ -480,18 +497,18 @@
           <!-- Indoor unit and outdoor unit joined by a compatibility check -->
           <svg class="project-art" viewBox="0 0 360 220" aria-hidden="true">
             <!-- Indoor wall unit -->
-            <rect x="20" y="24" width="190" height="62" rx="14" fill="#fff" stroke="#e1e7f0" stroke-width="2"/>
-            <rect x="36" y="64" width="158" height="8" rx="4" fill="#e1e7f0"/>
+            <rect x="20" y="24" width="190" height="62" rx="14" fill="#fff" stroke="#e3e9f1" stroke-width="2"/>
+            <rect x="36" y="64" width="158" height="8" rx="4" fill="#e3e9f1"/>
             <rect x="96" y="38" width="40" height="5" rx="2.5" fill="#cfd6e0"/>
-            <circle cx="186" cy="42" r="3" fill="#2c4a7a"/>
+            <circle cx="186" cy="42" r="3" fill="#3f6c9b"/>
             <!-- Outdoor unit -->
-            <rect x="210" y="110" width="130" height="94" rx="14" fill="#fff" stroke="#e1e7f0" stroke-width="2"/>
-            <circle cx="262" cy="157" r="32" fill="#eef2f8" stroke="#2c4a7a" stroke-width="2"/>
-            <path d="M262 129v56M234 157h56M242 137l40 40M282 137l-40 40" stroke="#2c4a7a" stroke-width="1.5" stroke-opacity=".5"/>
+            <rect x="210" y="110" width="130" height="94" rx="14" fill="#fff" stroke="#e3e9f1" stroke-width="2"/>
+            <circle cx="262" cy="157" r="32" fill="#e9eef4" stroke="#3f6c9b" stroke-width="2"/>
+            <path d="M262 129v56M234 157h56M242 137l40 40M282 137l-40 40" stroke="#3f6c9b" stroke-width="1.5" stroke-opacity=".5"/>
             <rect x="306" y="126" width="22" height="5" rx="2.5" fill="#cfd6e0"/>
             <!-- Dashed connection with a check mark -->
-            <path d="M115 86v50a20 20 0 0 0 20 20h75" fill="none" stroke="#2c4a7a" stroke-width="2" stroke-dasharray="5 6"/>
-            <circle cx="115" cy="126" r="16" fill="#1b2f52"/>
+            <path d="M115 86v50a20 20 0 0 0 20 20h75" fill="none" stroke="#3f6c9b" stroke-width="2" stroke-dasharray="5 6"/>
+            <circle cx="115" cy="126" r="16" fill="#b55239"/>
             <path d="M108 126l5 5 9-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </article>
@@ -603,7 +620,6 @@
       </section>
 
     </main>
-  </div>
 
   <script>
     // Copy the email address and show a short confirmation
@@ -617,33 +633,34 @@
       });
     });
 
-    var main = document.querySelector('main');
+    var hero = document.querySelector('.hero');
+    var heroInner = document.querySelector('.hero-inner');
     var profile = document.querySelector('.rail-profile');
     var links = document.querySelectorAll('.index a');
     var sections = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute('href')); });
-    // Desktop: only the right column scrolls. Phones: the whole page scrolls.
+    // Wide screens use the fixed frame; phones and tablets use a normal page
     var wide = window.matchMedia('(min-width: 62.01rem)');
+
+    // Tell the CSS how tall the intro header is, so the first section starts below it
+    function measure() {
+      document.documentElement.style.setProperty('--hero-h', (heroInner.offsetHeight + 1) + 'px');
+    }
 
     // Highlight the menu item of the section currently on screen
     function setActive() {
-      var top = wide.matches ? main.getBoundingClientRect().top : 0;
-      var height = wide.matches ? main.clientHeight : window.innerHeight;
       var current = 0;
-      sections.forEach(function (sec, i) { if (sec.getBoundingClientRect().top - top < height * 0.35) current = i; });
-      // At the very bottom, highlight the last section
-      var atEnd = wide.matches
-        ? main.scrollTop + main.clientHeight >= main.scrollHeight - 4
-        : window.innerHeight + window.scrollY >= document.body.scrollHeight - 4;
-      if (atEnd) current = sections.length - 1;
+      sections.forEach(function (sec, i) { if (sec.getBoundingClientRect().top < window.innerHeight * 0.35) current = i; });
+      // At the very bottom of the page, highlight the last section
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections.length - 1;
       links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
     }
 
-    // Fold the intro header away once the right column is scrolled, and open it again at the top
+    // Fold the intro header away once the page is scrolled, and open it again at the top
     function setDocked() {
       var docked = document.body.classList.contains('docked');
       if (!wide.matches) docked = false;
-      else if (main.scrollTop > 40) docked = true;
-      else if (main.scrollTop < 4) docked = false;
+      else if (window.scrollY > 40) docked = true;
+      else if (window.scrollY < 4) docked = false;
       document.body.classList.toggle('docked', docked);
       // The sidebar copies of the links are clickable only while visible
       profile.setAttribute('aria-hidden', docked ? 'false' : 'true');
@@ -651,9 +668,9 @@
     }
 
     function update() { setDocked(); setActive(); }
-    main.addEventListener('scroll', update, { passive: true });
     window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    window.addEventListener('resize', function () { measure(); update(); });
+    measure();
     update();
   </script>
 
