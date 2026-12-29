@@ -41,7 +41,7 @@
 
     /* ===== Base ===== */
     * { box-sizing: border-box; }
-    html { background: var(--outside); scroll-behavior: smooth; scroll-padding-top: calc(var(--gap) + var(--edge) + 1.5rem); }
+    html { background: var(--outside); scroll-behavior: smooth; overflow-anchor: none; scroll-padding-top: calc(var(--gap) + var(--edge) + 1.5rem); }
     body, h1, h2, h3, p, ul { margin: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
@@ -129,7 +129,7 @@
     @media (prefers-reduced-motion: reduce) {
       .hero-mark .ln, .hero-mark .base, .hero-mark .pc, .hero-mark .step, .hero-text > * { animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; }
     }
-        /* Intro already seen in this tab: show the header finished, without animation */
+    /* Intro already seen in this tab: show the header finished, without animation */
     .no-intro .hero-mark .ln, .no-intro .hero-mark .base, .no-intro .hero-mark .pc, .no-intro .hero-mark .step, .no-intro .hero-text > * { animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; }
     /* Content fade-in: each block starts invisible and slightly lower, then settles in once */
     .reveal { opacity: 0; transform: translateY(12px); }
@@ -141,25 +141,11 @@
     .hero .profile-links { margin-top: 0; }
 
     /* ===== Left column ===== */
-        .rail {
+    .rail {
       pointer-events: auto; overflow: hidden; min-height: 0;
       padding: var(--pad) clamp(1.5rem, 2.2vw, 2.4rem);
       background: var(--paper); border-right: 1px solid var(--line);
     }
-    /* ===== Header ⇄ sidebar handover, in three stages =====
-       Folding (scrolling down): 1) header text fades out, 2) header folds and the column moves up, 3) profile fades into the sidebar.
-       Opening (back at the top): the same stages in reverse. */
-    .hero { transition: grid-template-rows .6s cubic-bezier(.4, 0, .2, 1) .2s, border-color .3s ease .2s; }
-    .hero-inner { transition: opacity .45s ease .5s, transform .55s ease .5s; }
-    .rail-profile { transition: opacity .25s ease, transform .3s ease, grid-template-rows .55s cubic-bezier(.4, 0, .2, 1) .15s; }
-    .index { transition: margin .55s cubic-bezier(.4, 0, .2, 1) .15s, padding .55s cubic-bezier(.4, 0, .2, 1) .15s, border-color .25s ease; }
-    body.docked .hero { transition: grid-template-rows .65s cubic-bezier(.4, 0, .2, 1) .15s, border-color .3s ease .15s; }
-    body.docked .hero-inner { transition: opacity .3s ease, transform .45s ease; }
-    body.docked .rail-profile { transition: grid-template-rows .6s cubic-bezier(.4, 0, .2, 1) .3s, opacity .5s ease .65s, transform .6s ease .65s; }
-    body.docked .index { transition: margin .6s cubic-bezier(.4, 0, .2, 1) .3s, padding .6s cubic-bezier(.4, 0, .2, 1) .3s, border-color .4s ease .65s; }
-    main { transition: padding-top .6s cubic-bezier(.4, 0, .2, 1) .2s; }
-    body.docked main { padding-top: calc(var(--gap) + var(--edge) + var(--pad)); transition: padding-top .65s cubic-bezier(.4, 0, .2, 1) .15s; }    body.docked .rail { overflow: auto; scrollbar-width: none; }
-    body.docked .rail::-webkit-scrollbar { display: none; }
     .rail-name { font-size: clamp(1.7rem, 2.3vw, 2.1rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.045em; }
     /* Profile in the sidebar: hidden while the intro header is open, slides in once it folds away */
     .rail-profile {
@@ -191,6 +177,22 @@
     }
     .index a:hover { color: var(--primary); background: var(--soft); }
     .index a.active { color: #fff; background: var(--primary); box-shadow: var(--shadow); font-weight: 600; }
+
+    /* ===== Header ⇄ sidebar handover, in three stages =====
+       Folding (scrolling down): 1) header text fades out, 2) header folds and the column moves up, 3) profile fades into the sidebar.
+       Opening (back at the top): the same stages in reverse. */
+    .hero { transition: grid-template-rows .6s cubic-bezier(.4, 0, .2, 1) .2s, border-color .3s ease .2s; }
+    .hero-inner { transition: opacity .45s ease .5s, transform .55s ease .5s; }
+    .rail-profile { transition: opacity .25s ease, transform .3s ease, grid-template-rows .55s cubic-bezier(.4, 0, .2, 1) .15s; }
+    .index { transition: margin .55s cubic-bezier(.4, 0, .2, 1) .15s, padding .55s cubic-bezier(.4, 0, .2, 1) .15s, border-color .25s ease; }
+    body.docked .hero { transition: grid-template-rows .65s cubic-bezier(.4, 0, .2, 1) .15s, border-color .3s ease .15s; }
+    body.docked .hero-inner { transition: opacity .3s ease, transform .45s ease; }
+    body.docked .rail-profile { transition: grid-template-rows .6s cubic-bezier(.4, 0, .2, 1) .3s, opacity .5s ease .65s, transform .6s ease .65s; }
+    body.docked .index { transition: margin .6s cubic-bezier(.4, 0, .2, 1) .3s, padding .6s cubic-bezier(.4, 0, .2, 1) .3s, border-color .4s ease .65s; }
+    main { transition: padding-top .6s cubic-bezier(.4, 0, .2, 1) .2s; }
+    body.docked main { padding-top: calc(var(--gap) + var(--edge) + var(--pad)); transition: padding-top .65s cubic-bezier(.4, 0, .2, 1) .15s; }
+    body.docked .rail { overflow: auto; scrollbar-width: none; }
+    body.docked .rail::-webkit-scrollbar { display: none; }
 
     /* ===== Right column: scrolls with the page, shown through the frame's open area ===== */
     main {
@@ -770,32 +772,54 @@
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections.length - 1;
       links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
     }
-        // ===== Header fold =====
-    // At the top of the page, the first bit of scrolling down doesn't move the page: it folds the header away instead.
-    // Back at the top, a bit of extra scrolling up opens it again. While either animation plays, the page stays still.
-    var DOCK_PAUSE = 100;   // pixels of scrolling down, at the top, that fold the header away
-    var UNDOCK_PULL = 80;   // pixels of extra scrolling up, at the top, that open it again
+
+    // ===== Header fold =====
+    // While the header is open, the page is held at the top: the first bit of scrolling down only counts,
+    // and once it adds up, the header folds away. Back at the top, a bit of extra scrolling up opens it again.
+    // While either animation plays, the page stays still.
+    var DOCK_PAUSE = 200;   // pixels of scrolling down, at the top, before the header folds away (one mouse-wheel notch is about 100)
+    var UNDOCK_PULL = 200;   // pixels of extra scrolling up, at the top, that open it again
     var LOCK_MS = 750;      // the page doesn't scroll for this long after the header folds or opens
     var push = 0, pull = 0, restTimer = null, topSince = 0, lockUntil = 0;
+    var lastPush = 0;       // time of the last downward scroll at the top; a long pause starts the count over
 
     function isDocked() { return document.body.classList.contains('docked'); }
+    function toTop() { window.scrollTo({ top: 0, behavior: 'instant' }); }
 
-    function applyDocked(docked) {
+    function applyDocked(docked, noLock) {
       if (docked === isDocked()) return;
+      if (!docked) toTop();                                   // open the header from exactly the top
       document.body.classList.toggle('docked', docked);
       // The sidebar copies of the links are clickable only while visible
       profile.setAttribute('aria-hidden', docked ? 'false' : 'true');
       profile.querySelectorAll('a, button').forEach(function (el) { el.tabIndex = docked ? 0 : -1; });
       push = 0; pull = 0;
       clearTimeout(restTimer);
-      lockUntil = performance.now() + LOCK_MS;
+      lockUntil = noLock ? 0 : performance.now() + LOCK_MS;
     }
 
-    // Runs on every scroll: covers scrollbar dragging, and remembers when the page reached the top
+    // Adds downward scrolling to the quiet-zone count; folds the header once it adds up
+    function addPush(amount) {
+      var now = performance.now();
+      if (now - lastPush > 1000) push = 0;                    // a new scroll gesture: start counting again
+      lastPush = now;
+      push += amount;
+      if (push >= DOCK_PAUSE) applyDocked(true);
+    }
+
+    // Runs on every scroll event
     function setDocked() {
       if (!wide.matches) { applyDocked(false); return; }
-      if (window.scrollY > DOCK_PAUSE) applyDocked(true);
-      if (window.scrollY > 4) { push = 0; pull = 0; topSince = 0; clearTimeout(restTimer); }
+      // Hold the page at the top while the header is open or while it folds/opens.
+      // Whatever moved it (scrollbar, middle-click, text selection, a click that scrolled something into view)
+      // is undone and counted toward folding instead.
+      if (window.scrollY > 0 && (!isDocked() || performance.now() < lockUntil)) {
+        var moved = window.scrollY;
+        toTop();
+        if (!isDocked()) addPush(moved);
+        return;
+      }
+      if (window.scrollY > 4) { pull = 0; topSince = 0; clearTimeout(restTimer); }
       else if (!topSince) {
         topSince = performance.now();
         // Backup for scrollbar users: resting at the top for a moment opens the header
@@ -803,22 +827,21 @@
       }
     }
 
-    // Handles one scroll movement (mouse wheel, trackpad or finger). dy > 0 means scrolling down.
-    // Returns true when the page should not move.
+    // One wheel, trackpad or finger movement. dy > 0 means scrolling down. Returns true when the page must not move.
     function handleScrollIntent(dy) {
       if (!wide.matches) return false;
       var now = performance.now();
       if (now < lockUntil) return true;                       // an animation is playing: hold the page still
-      var atTop = window.scrollY < 4;
-      if (!isDocked() && atTop) {
-        if (dy > 0) { push += dy; if (push >= DOCK_PAUSE) applyDocked(true); return true; }
-        push = Math.max(0, push + dy);
-        return false;
+      if (!isDocked()) {
+        if (dy > 0) addPush(dy);
+        else push = Math.max(0, push + dy);
+        return true;                                          // header open: the page never moves, it only counts
       }
-      // The scroll that brings you to the top doesn't count, only extra scrolling up after it
-      if (isDocked() && atTop && dy < 0 && topSince && now - topSince > 150) {
+      // Header folded: the scroll that brings you to the top doesn't count, only extra scrolling up after it
+      if (window.scrollY < 4 && dy < 0 && topSince && now - topSince > 150) {
         pull -= dy;
         if (pull >= UNDOCK_PULL) applyDocked(false);
+        return true;
       }
       return false;
     }
@@ -859,9 +882,19 @@
     function update() { setDocked(); setActive(); }
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', function () { measure(); update(); });
+
+    // Start-up: always begin at the top. If the address points at a section (for example #projects), fold and go there.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    var startTarget = location.hash && document.querySelector(location.hash);
+    if (wide.matches && startTarget) {
+      applyDocked(true, true);
+      setTimeout(function () { startTarget.scrollIntoView({ behavior: 'instant' }); }, 900);
+    } else {
+      toTop();
+    }
     measure();
     update();
-    
+
     // ===== Intro plays once per tab =====
     var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var introPlays = !calm && !document.documentElement.classList.contains('no-intro');
