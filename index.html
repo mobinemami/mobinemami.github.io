@@ -157,8 +157,8 @@
     body.docked .hero-inner { transition: opacity .3s ease, transform .45s ease; }
     body.docked .rail-profile { transition: grid-template-rows .6s cubic-bezier(.4, 0, .2, 1) .3s, opacity .5s ease .65s, transform .6s ease .65s; }
     body.docked .index { transition: margin .6s cubic-bezier(.4, 0, .2, 1) .3s, padding .6s cubic-bezier(.4, 0, .2, 1) .3s, border-color .4s ease .65s; }
-    /* After the header folds away: the column can still scroll on very short screens, but never shows a scrollbar */
-    body.docked .rail { overflow: auto; scrollbar-width: none; }
+    main { transition: padding-top .6s cubic-bezier(.4, 0, .2, 1) .2s; }
+    body.docked main { padding-top: calc(var(--gap) + var(--edge) + var(--pad)); transition: padding-top .65s cubic-bezier(.4, 0, .2, 1) .15s; }    body.docked .rail { overflow: auto; scrollbar-width: none; }
     body.docked .rail::-webkit-scrollbar { display: none; }
     .rail-name { font-size: clamp(1.7rem, 2.3vw, 2.1rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.045em; }
     /* Profile in the sidebar: hidden while the intro header is open, slides in once it folds away */
@@ -770,49 +770,91 @@
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections.length - 1;
       links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
     }
-    // Fold the intro header away after a bit of scrolling, and open it again with a bit of extra scrolling up at the top
-    var DOCK_AT = 100;      // pixels to scroll down before the header folds away
-    var UNDOCK_PULL = 80;   // pixels of extra scrolling up, once at the very top, before the header opens again
-    var pull = 0, restTimer = null;
-    var topSince = 0;       // when the page last arrived at the very top (0 = not at the top)
+        // ===== Header fold =====
+    // At the top of the page, the first bit of scrolling down doesn't move the page: it folds the header away instead.
+    // Back at the top, a bit of extra scrolling up opens it again. While either animation plays, the page stays still.
+    var DOCK_PAUSE = 100;   // pixels of scrolling down, at the top, that fold the header away
+    var UNDOCK_PULL = 80;   // pixels of extra scrolling up, at the top, that open it again
+    var LOCK_MS = 750;      // the page doesn't scroll for this long after the header folds or opens
+    var push = 0, pull = 0, restTimer = null, topSince = 0, lockUntil = 0;
+
+    function isDocked() { return document.body.classList.contains('docked'); }
 
     function applyDocked(docked) {
+      if (docked === isDocked()) return;
       document.body.classList.toggle('docked', docked);
       // The sidebar copies of the links are clickable only while visible
       profile.setAttribute('aria-hidden', docked ? 'false' : 'true');
       profile.querySelectorAll('a, button').forEach(function (el) { el.tabIndex = docked ? 0 : -1; });
-    }
-
-    function setDocked() {
-      var docked = document.body.classList.contains('docked');
-      if (!wide.matches) docked = false;
-      else if (window.scrollY > DOCK_AT) docked = true;
-      if (window.scrollY > 4) { pull = 0; topSince = 0; }
-      else if (!topSince) topSince = performance.now();
-      applyDocked(docked);
-      // Backup for keyboard or scrollbar users: resting at the top for a moment opens the header too
+      push = 0; pull = 0;
       clearTimeout(restTimer);
-      if (docked && window.scrollY < 4) restTimer = setTimeout(function () { pull = 0; applyDocked(false); }, 1200);
+      lockUntil = performance.now() + LOCK_MS;
     }
 
-    // Counts the extra upward scrolling once the page is already resting at the top
-    // (the scroll that brings you to the top doesn't count, only what comes after it)
-    function pullUp(amount) {
-      if (!document.body.classList.contains('docked') || !topSince || performance.now() - topSince < 150) return;
-      pull += amount;
-      if (pull >= UNDOCK_PULL) { pull = 0; clearTimeout(restTimer); applyDocked(false); }
+    // Runs on every scroll: covers scrollbar dragging, and remembers when the page reached the top
+    function setDocked() {
+      if (!wide.matches) { applyDocked(false); return; }
+      if (window.scrollY > DOCK_PAUSE) applyDocked(true);
+      if (window.scrollY > 4) { push = 0; pull = 0; topSince = 0; clearTimeout(restTimer); }
+      else if (!topSince) {
+        topSince = performance.now();
+        // Backup for scrollbar users: resting at the top for a moment opens the header
+        if (isDocked()) restTimer = setTimeout(function () { applyDocked(false); }, 1200);
+      }
     }
+
+    // Handles one scroll movement (mouse wheel, trackpad or finger). dy > 0 means scrolling down.
+    // Returns true when the page should not move.
+    function handleScrollIntent(dy) {
+      if (!wide.matches) return false;
+      var now = performance.now();
+      if (now < lockUntil) return true;                       // an animation is playing: hold the page still
+      var atTop = window.scrollY < 4;
+      if (!isDocked() && atTop) {
+        if (dy > 0) { push += dy; if (push >= DOCK_PAUSE) applyDocked(true); return true; }
+        push = Math.max(0, push + dy);
+        return false;
+      }
+      // The scroll that brings you to the top doesn't count, only extra scrolling up after it
+      if (isDocked() && atTop && dy < 0 && topSince && now - topSince > 150) {
+        pull -= dy;
+        if (pull >= UNDOCK_PULL) applyDocked(false);
+      }
+      return false;
+    }
+
     window.addEventListener('wheel', function (e) {
-      if (e.deltaY < 0) pullUp(-e.deltaY * (e.deltaMode === 1 ? 16 : 1));
-    }, { passive: true });
+      if (e.ctrlKey) return;                                  // leave browser zoom alone
+      if (handleScrollIntent(e.deltaY * (e.deltaMode === 1 ? 16 : 1))) e.preventDefault();
+    }, { passive: false });
+
     var touchY = null;
     window.addEventListener('touchstart', function (e) { touchY = e.touches[0].clientY; }, { passive: true });
     window.addEventListener('touchmove', function (e) {
       var y = e.touches[0].clientY;
-      if (touchY !== null && y > touchY) pullUp(y - touchY);
+      if (touchY !== null && handleScrollIntent(touchY - y)) e.preventDefault();
       touchY = y;
-    }, { passive: true });
+    }, { passive: false });
 
+    // Keyboard: Down / Page Down / Space / End fold the header at the top; Up / Page Up / Home open it again
+    window.addEventListener('keydown', function (e) {
+      if (!wide.matches || window.scrollY >= 4 || e.target.closest('input, textarea, select, button, a, [contenteditable]')) return;
+      var down = ['ArrowDown', 'PageDown', 'End', ' '].indexOf(e.key) > -1;
+      var up = ['ArrowUp', 'PageUp', 'Home'].indexOf(e.key) > -1;
+      if (down && !isDocked()) { e.preventDefault(); applyDocked(true); }
+      else if (up && isDocked()) { e.preventDefault(); applyDocked(false); }
+    });
+
+    // Menu links: if the header is still open, fold it first, then scroll to the section once the content has settled
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (!wide.matches || isDocked()) return;
+        e.preventDefault();
+        applyDocked(true);
+        var target = document.querySelector(a.getAttribute('href'));
+        setTimeout(function () { target.scrollIntoView({ behavior: 'smooth' }); }, 850);
+      });
+    });
 
     function update() { setDocked(); setActive(); }
     window.addEventListener('scroll', update, { passive: true });
