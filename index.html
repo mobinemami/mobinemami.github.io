@@ -109,12 +109,22 @@
       animation: mark-piece .55s cubic-bezier(.2, .8, .2, 1) forwards;
       animation-delay: calc(1.3s + var(--i) * .14s);
     }
+    /* Step 4 (last): the vertical step rises out of the platform, just after the text has finished */
+    .hero-mark .step { transform: translateY(42px); animation: mark-rise .6s cubic-bezier(.2, .8, .2, 1) 3s forwards; }
+    /* Header text: each line fades in from the left while the shape builds; the last one finishes just after the shape */
+    .hero-text > * { opacity: 0; transform: translateX(-28px); animation: text-in 1.2s cubic-bezier(.2, .8, .2, 1) forwards; }
+    .hero-text > :nth-child(1) { animation-delay: .4s; }   /* name */
+    .hero-text > :nth-child(2) { animation-delay: .8s; }   /* job title */
+    .hero-text > :nth-child(3) { animation-delay: 1.2s; }  /* intro line */
+    .hero-text > :nth-child(4) { animation-delay: 1.65s; } /* email and buttons */
+    @keyframes mark-rise { to { transform: none; } }
+    @keyframes text-in { to { opacity: 1; transform: none; } }
     @keyframes mark-draw { to { stroke-dashoffset: 0; } }
     @keyframes mark-show { to { opacity: 1; } }
     @keyframes mark-piece { to { opacity: 1; transform: none; } }
     /* No animation for visitors who turn motion off */
     @media (prefers-reduced-motion: reduce) {
-      .hero-mark .ln, .hero-mark .base, .hero-mark .pc { animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; }
+      .hero-mark .ln, .hero-mark .base, .hero-mark .pc, .hero-mark .step, .hero-text > * { animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; }
     }
     .hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: 1.02; letter-spacing: -0.055em; }
     .hero .role { margin-top: .55rem; font-size: clamp(1.1rem, 1.7vw, 1.35rem); }
@@ -285,6 +295,7 @@
             <defs>
               <clipPath id="f-al"><path d="M70.00 110.00L35.36 90.00L35.36 130.00L70.00 150.00Z"/></clipPath>
               <clipPath id="f-br"><path d="M139.28 110.00L139.28 150.00L173.92 130.00L173.92 90.00Z"/></clipPath>
+              <clipPath id="f-step"><path d="M173.92 50.00L208.56 70.00V-10H173.92Z"/></clipPath>
               <clipPath id="f-ct"><path d="M104.64 170.00L70.00 150.00L104.64 130.00L139.28 150.00Z"/></clipPath>
             </defs>
             <!-- Thin vertical lines in the background: same length, each one a step higher than the one before -->
@@ -338,9 +349,13 @@
             <path class="pc" style="--i:1; --dx:8px; --dy:5px" d="M70.00 110.00L70.00 150.00L104.64 130.00L104.64 90.00Z" fill="#481914"/> <!-- Left cube, right -->
             <path class="pc" style="--i:2; --dx:0; --dy:-8px" d="M139.28 110.00L104.64 90.00L139.28 70.00L173.92 90.00Z" fill="#791f19"/> <!-- Right cube, top -->
             <path class="pc" style="--i:3; --dx:-8px; --dy:5px" d="M139.28 110.00L104.64 90.00L104.64 130.00L139.28 150.00Z" fill="#52626c"/> <!-- Right cube, left -->
-            <path class="pc" style="--i:4; --dx:10px; --dy:-6px" d="M139.28 70.00L173.92 90.00L225.92 60.00L191.28 40.00Z" fill="#481914"/> <!-- Band from the right cube -->
+            <path class="pc" style="--i:4; --dx:10px; --dy:-6px" d="M139.28 70.00L173.92 90.00L208.56 70.00L173.92 50.00Z" fill="#481914"/> <!-- Platform from the right cube (same size as a cube face) -->
             <path class="pc" style="--i:5; --dx:-8px; --dy:5px" d="M104.64 170.00L70.00 150.00L70.00 190.00L104.64 210.00Z" fill="#94c2d0"/> <!-- Bottom cube, left -->
             <path class="pc" style="--i:6; --dx:8px; --dy:5px" d="M104.64 170.00L104.64 210.00L139.28 190.00L139.28 150.00Z" fill="#1d1412"/> <!-- Bottom cube, right -->
+            <!-- Last step: a vertical face rising from the far edge of the platform (same size as a cube face) -->
+            <g clip-path="url(#f-step)">
+              <path class="step" d="M173.92 50.00L208.56 70.00L208.56 30.00L173.92 10.00Z" fill="#94c2d0"/>
+            </g>
           </svg>
 
           <div class="hero-text">
