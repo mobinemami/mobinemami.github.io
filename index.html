@@ -9,15 +9,32 @@
   <!-- Tells search engines not to list this page or follow its links -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#f2eee8">
-  <!-- Fraunces for the name and section titles (free, SIL Open Font License) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oranienbaum&display=swap" rel="stylesheet">
+  <!-- Fonts are hosted with the site, in the fonts/ folder (both free, SIL Open Font License).
+       Preload starts downloading the two main ones right away, before the CSS is read. -->
+  <link rel="preload" href="fonts/oranienbaum.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     // If the intro already played in this tab, skip it (runs before the page is drawn, so there is no flash)
     try { if (sessionStorage.getItem('introPlayed')) document.documentElement.classList.add('no-intro'); } catch (e) {}
+    // Keep the page hidden until the fonts are ready, so the name never shows in a fallback font.
+    // Only added when scripts run, so visitors without JavaScript still see the page.
+    document.documentElement.classList.add('fonts-loading');
   </script>
   <style>
+    /* ===== Fonts (files in the fonts/ folder) ===== */
+    /* Oranienbaum: your name. It has one weight, 400; heavier weights are made by the browser. */
+    @font-face {
+      font-family: "Oranienbaum";
+      src: url("fonts/oranienbaum.woff2") format("woff2");
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    /* Source Sans 3: everything else. One variable file covers every weight from 200 to 900. */
+    @font-face {
+      font-family: "Source Sans 3";
+      src: url("fonts/source-sans-3.woff2") format("woff2");
+      font-weight: 200 900; font-style: normal; font-display: swap;
+    }
+
     /* ===== Colors and sizes (palette: #481914, #1D1412, #791F19, #52626C, #94C2D0; page background kept cream) ===== */
     :root {
       --ink: #1d1412;       /* headings */
@@ -48,7 +65,7 @@
     html { background: var(--outside); scroll-behavior: smooth; overflow-anchor: none; scroll-padding-top: calc(var(--gap) + var(--edge) + 1.5rem); }
     body, h1, h2, h3, p, ul { margin: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       color: var(--ink); line-height: 1.55; letter-spacing: -0.01em;
       -webkit-font-smoothing: antialiased;
     }
@@ -239,7 +256,7 @@
     .case-label { font-size: .82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
     .case h3 { font-size: clamp(1.2rem, 1.6vw, 1.45rem); margin: .5rem 0 .6rem; }
     .case p { color: var(--body); }
-    .soon { display: inline-block; margin-top: .9rem; font-size: .85rem; color: var(--muted); font-style: italic; }
+    .soon { display: inline-block; margin-top: .9rem; font-size: .85rem; color: var(--muted); }
     .source-note { margin: 1.2rem .3rem 0; font-size: .85rem; color: var(--muted); }
 
     /* ===== Projects ===== */
@@ -277,12 +294,16 @@
     .tools span { padding: .35rem .75rem; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: .88rem; color: var(--ink); }
     .note { font-size: .85rem; color: var(--muted); }
 
-    /* ===== Serif headings: your name and the section titles ===== */
-       .hero h1, .rail-name {
+    /* ===== Serif name: header and sidebar ===== */
+    .hero h1, .rail-name {
       font-family: "Oranienbaum", Georgia, "Times New Roman", serif;
       font-weight: 600; /* Oranienbaum has a single weight, which is 400; anything higher gets faked */
       letter-spacing: 0;
     }
+
+    /* ===== Font loading: page hidden and header animation paused until the fonts are ready ===== */
+    .fonts-loading body { visibility: hidden; }
+    .fonts-loading .hero-mark *, .fonts-loading .hero-text > * { animation-play-state: paused; }
 
     /* ===== Smaller screens ===== */
     @media (max-width: 75rem) {
@@ -295,7 +316,7 @@
     @media (max-width: 62rem) {
       html { background: var(--paper); scroll-padding-top: 4.5rem; }
       .frame, .shell { display: contents; }
-            /* Phone header: shape on the left of the name and title; intro and buttons full width below */
+      /* Phone header: shape on the left of the name and title; intro and buttons full width below */
       .hero-inner {
         display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1.1rem; align-items: center;
         grid-template-areas: "mark name" "mark role" "intro intro" "contacts contacts";
@@ -785,7 +806,7 @@
       document.documentElement.style.setProperty('--hero-h', (heroInner.offsetHeight + 1) + 'px');
     }
 
-       // Highlight the menu item of the section currently on screen
+    // Highlight the menu item of the section currently on screen
     var lastActive = -1;
     var menu = document.querySelector('.index');
     function setActive() {
@@ -935,26 +956,54 @@
     // ===== Content fade-in: blocks fade in once as they come into view =====
     // Content visible on load waits for the header animation; later blocks fade in as you scroll to them
     var INTRO_END = 2100; // milliseconds: about when the header animation is done
-    var revealFrom = performance.now() + (introPlays ? INTRO_END : 0);
+    var revealFrom = Infinity; // set once the fonts are ready and the page is shown
     if (!calm && 'IntersectionObserver' in window) {
       var blocks = document.querySelectorAll('.index, .section-head, .case, .source-note, .project, .sample, .writing-list, .about');
       var io = new IntersectionObserver(function (entries) {
-        var wait = Math.max(0, revealFrom - performance.now());
         var k = 0;
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
           var el = entry.target;
           io.unobserve(el);
           // Blocks that appear together fade in one after another, 90ms apart
-          setTimeout(function () {
-            el.classList.add('in');
-            // Afterwards, hand the element back to its normal hover effects
-            setTimeout(function () { el.classList.remove('reveal', 'in'); }, 600);
-          }, wait + k * 90);
-          k++;
+          var order = k++;
+          // Waits until the page is shown (and the header animation is done), then fades in
+          whenShown(function () {
+            var wait = Math.max(0, revealFrom - performance.now());
+            setTimeout(function () {
+              el.classList.add('in');
+              // Afterwards, hand the element back to its normal hover effects
+              setTimeout(function () { el.classList.remove('reveal', 'in'); }, 600);
+            }, wait + order * 90);
+          });
         });
       }, { rootMargin: '0px 0px -8% 0px' });
       blocks.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+    }
+
+    // ===== Show the page once the fonts are ready =====
+    // Waits for both fonts, but never longer than FONT_WAIT; after that the page shows with fallback fonts.
+    var FONT_WAIT = 3000; // milliseconds
+    var shown = false, shownQueue = [];
+    function whenShown(fn) { if (shown) fn(); else shownQueue.push(fn); }
+    function showPage() {
+      if (shown) return;
+      shown = true;
+      revealFrom = performance.now() + (introPlays ? INTRO_END : 0);
+      measure();                                              // the header height depends on the font
+      document.documentElement.classList.remove('fonts-loading'); // shows the page and starts the header animation
+      update();
+      shownQueue.forEach(function (fn) { fn(); });
+    }
+    if (document.fonts && document.fonts.load) {
+      Promise.all([
+        document.fonts.load('400 1em "Oranienbaum"'),
+        document.fonts.load('400 1em "Source Sans 3"'),
+        document.fonts.load('700 1em "Source Sans 3"')
+      ]).then(showPage, showPage);
+      setTimeout(showPage, FONT_WAIT);
+    } else {
+      showPage();
     }
   </script>
 
