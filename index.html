@@ -12,7 +12,7 @@
   <!-- Fraunces for the name and section titles (free, SIL Open Font License) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..700,0..100,0..1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oranienbaum&display=swap" rel="stylesheet">
   <script>
     // If the intro already played in this tab, skip it (runs before the page is drawn, so there is no flash)
     try { if (sessionStorage.getItem('introPlayed')) document.documentElement.classList.add('no-intro'); } catch (e) {}
@@ -278,12 +278,10 @@
     .note { font-size: .85rem; color: var(--muted); }
 
     /* ===== Serif headings: your name and the section titles ===== */
-    .hero h1, .rail-name, h2 {
-      font-family: "Fraunces", Georgia, "Times New Roman", serif;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      /* SOFT: 0 = crisp, 100 = very rounded. WONK 0 keeps the letters upright and calm. */
-      font-variation-settings: "SOFT" 50, "WONK" 0;
+       .hero h1, .rail-name {
+      font-family: "Oranienbaum", Georgia, "Times New Roman", serif;
+      font-weight: 600; /* Oranienbaum has a single weight, which is 400; anything higher gets faked */
+      letter-spacing: 0;
     }
 
     /* ===== Smaller screens ===== */
