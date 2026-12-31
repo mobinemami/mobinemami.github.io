@@ -95,6 +95,11 @@
     .chart svg { display: block; width: 100%; height: auto; }
     .chart-note { margin-top: .9rem; font-size: .85rem; color: var(--muted); }
 
+    /* ===== Raw screenshot ===== */
+    .proof { margin: 1.2rem 0 0; }
+    .proof img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 1rem; box-shadow: var(--shadow); }
+    .proof a:hover img { border-color: var(--slate); }
+
     /* ===== Results table ===== */
     table { width: 100%; margin-top: 1.2rem; border-collapse: collapse; font-size: .98rem; }
     th, td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--line); }
@@ -140,13 +145,13 @@
 
       <!-- ===== Starting point ===== -->
       <section>
-        <h2>The starting point</h2>
-        <p>In April 2026 the site had a small shop with a few older products, a set of furnace troubleshooting blog posts and almost no search traffic: 96 clicks for the whole month. The company sells and installs HVAC equipment across the Greater Toronto Area, so the goal was search traffic that could turn into quote requests.</p>
+        <h2>The problem</h2>
+        <p>In April 2026 the site had a small shop with a few older products, a set of furnace troubleshooting blog posts and almost no search traffic: 96 clicks for the whole month. The company sells and installs HVAC equipment across the Greater Toronto Area and wasn't running paid ads, so it needed search traffic that could turn into quote requests.</p>
       </section>
 
       <!-- ===== What I did ===== -->
       <section>
-        <h2>What I did</h2>
+        <h2>My approach</h2>
         <ul class="steps">
           <li><strong>Built about 550 product pages.</strong> The pages have copy written for Ontario buyers, spec tables and product attributes, so they can rank for model-level searches like "60000 btu furnace".</li>
           <li><strong>Set up Merchant Center free listings.</strong> This put the products, with price and stock details, into Google's shopping results at no ad cost.</li>
@@ -212,19 +217,35 @@
           </tbody>
         </table>
 
+        <p style="max-width:44rem">The traffic also turned into leads. From September 1, when GA4 tracking began, to December 21, organic search brought 112 of the site's 175 tracked lead actions (calls, chats, quote requests and forms): 64%, more than every other channel combined.</p>
+
         <p style="max-width:44rem">Furnace searches rise in winter, so part of the growth from spring to December is seasonal. Growth within the same season points to the work itself: average daily clicks rose from 42 in September to 61 in October. On the blog posts, the click rate went up right after the title and description changes in June, before the heating season began.</p>
       </section>
 
-      <!-- ===== What didn't work ===== -->
+      <!-- ===== Proof: the raw Search Console view behind the chart above ===== -->
+      <section class="wide">
+        <h2>The raw data</h2>
+        <p>This is the unedited Search Console view the numbers above come from. Click it to see it full size.</p>
+        <figure class="proof">
+          <a href="images/hvac-gsc-performance.webp" target="_blank" rel="noopener">
+            <img src="images/hvac-gsc-performance.webp" width="1524" height="520" loading="lazy"
+                 alt="Google Search Console Performance report for hvaccenter.ca, January 31 to October 31, 2026, weekly clicks and impressions">
+          </a>
+          <figcaption class="chart-note">Search Console, January 31 – October 31, 2026, weekly. Clicks in blue (left scale), impressions in purple (right scale). The range stops at October 31 to leave out the automated clicks of Nov 1–5; November and December are in the chart above.</figcaption>
+        </figure>
+      </section>
+
+      <!-- ===== Lesson ===== -->
       <section>
-        <h2>What didn't work</h2>
+        <h2>What didn't work, and the lesson</h2>
         <p>I also built 59 city and service pages for searches like "furnace repair" plus a GTA town name. They became visible, with about 60% of the site's impressions, but they brought only 2% of clicks, at an average position of about 41.</p>
-        <p>Internal linking wasn't the cause: these pages already get a median of 135 internal links each. The gap is local authority. Searches like these are won mostly through the Google Maps results, reviews and local links, where established competitors have years of history. So the next step there is the Google Business Profile and reviews, not more pages.</p>
+        <p>Internal linking wasn't the cause: these pages already get a median of 135 internal links each. The gap is local authority. Searches like these are won mostly through the Google Maps results, reviews and local links, where established competitors have years of history. The lesson: for local service searches, more pages wouldn't close that gap. Local authority would, so the next step is the Google Business Profile and reviews.</p>
       </section>
 
       <!-- ===== Data notes ===== -->
       <div class="notes">
-        <p><strong>Sources:</strong> Google Search Console (Performance report, web search), April 1 – December 19, 2026.</p>
+        <p><strong>Sources:</strong> Google Search Console (Performance report, web search), April 1 – December 19, 2026; GA4 (key events by channel), September 1 – December 21, 2026.</p>
+        <p><strong>Shopping numbers:</strong> the Merchant listing and product snippet totals come from exports starting January 31, so they include the weeks before April, when the whole site got only 134 clicks.</p>
         <p><strong>Excluded data:</strong> Nov 1–5 are left out of every number. Search Console recorded a spike of clicks on those days with no matching GA4 sessions, which points to automated, non-human clicks.</p>
         <p><strong>My work vs. what existed:</strong> most product pages, the city pages and the price guides are mine. The troubleshooting blog posts and some older products existed before April; on those I changed titles, descriptions, internal links and calls to action.</p>
         <p>Live dashboards are available on request during interviews.</p>
