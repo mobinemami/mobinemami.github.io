@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HC Speed: A Custom Performance Plugin | Mobin Emami</title>
+  <meta name="description" content="Case study: a custom WordPress performance plugin that took HVAC Center's mobile PageSpeed to 99–100 and kept the shop online during a bot flood.">
+  <!-- Tells search engines not to list this page or follow its links -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f2eee8">
+  <!-- Same self-hosted fonts as the main page (fonts/ folder) -->
+  <link rel="preload" href="fonts/oranienbaum.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Keep the page hidden until the fonts are ready (same approach as the main page)
+    document.documentElement.classList.add('fonts-loading');
+  </script>
+  <style>
+    /* ===== Fonts ===== */
+    @font-face {
+      font-family: "Oranienbaum";
+      src: url("fonts/oranienbaum.woff2") format("woff2");
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      src: url("fonts/source-sans-3.woff2") format("woff2");
+      font-weight: 200 900; font-style: normal; font-display: swap;
+    }
+
+    /* ===== Colors and sizes (same palette as the main page) ===== */
+    :root {
+      --ink: #1d1412; --primary: #481914; --slate: #52626c; --red: #791f19; --sky: #94c2d0;
+      --body: #3b3431; --muted: #75706c; --outside: #f2eee8; --paper: #fbf9f6; --card: #ffffff;
+      --soft: #e6f0f3; --line: #e6e0d7;
+      --shadow: 0 1px 2px rgba(29, 20, 18, 0.04), 0 8px 20px -10px rgba(29, 20, 18, 0.16);
+      --gap: clamp(.75rem, 1.6vw, 1.5rem);
+    }
+
+    /* ===== Base ===== */
+    * { box-sizing: border-box; }
+    html { background: var(--outside); }
+    body, h1, h2, h3, p, ul { margin: 0; }
+    body {
+      font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--ink); line-height: 1.6; letter-spacing: -0.01em; font-size: 1.06rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    ::selection { background: #d4e7ee; color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--slate); outline-offset: 3px; border-radius: 6px; }
+    .fonts-loading body { visibility: hidden; }
+
+    /* ===== Page frame: same white-edged card as the main page, but it scrolls normally ===== */
+    .page {
+      width: min(100% - 2 * var(--gap), 60rem); margin: var(--gap) auto;
+      background: var(--paper); border: 5px solid #fff; border-radius: 2rem;
+      box-shadow: 0 20px 60px -24px rgba(29, 20, 18, 0.28);
+      padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
+    }
+
+    /* ===== Top bar: name (links home) and back link ===== */
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+    .home { font-family: "Oranienbaum", Georgia, "Times New Roman", serif; font-size: 1.6rem; line-height: 1; text-decoration: none; }
+    .back { font-size: .95rem; font-weight: 600; color: var(--slate); text-decoration: none; }
+    .back:hover, .home:hover { color: var(--primary); }
+
+    /* ===== Case study header ===== */
+    .intro-block { padding: clamp(2rem, 5vw, 3.25rem) 0 clamp(1.5rem, 4vw, 2.5rem); max-width: 44rem; }
+    .label { font-size: .82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+    h1 { margin-top: .6rem; font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.1; letter-spacing: -0.04em; }
+    .lead { margin-top: 1rem; font-size: clamp(1.1rem, 1.8vw, 1.25rem); color: var(--body); }
+
+    /* ===== Key numbers ===== */
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .stat { background: var(--card); border: 1px solid var(--line); border-radius: 1.25rem; box-shadow: var(--shadow); padding: 1.25rem 1.4rem; }
+    .stat b { display: block; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.1; font-weight: 800; color: var(--primary); letter-spacing: -0.03em; }
+    .stat span { display: block; margin-top: .4rem; font-size: .92rem; color: var(--muted); line-height: 1.4; }
+
+    /* ===== Sections ===== */
+    section { margin-top: clamp(2.5rem, 6vw, 3.75rem); max-width: 44rem; }
+    section.wide { max-width: none; }
+    h2 { font-size: clamp(1.45rem, 2.4vw, 1.8rem); line-height: 1.2; letter-spacing: -0.035em; }
+    section > p { margin-top: .8rem; color: var(--body); }
+    section > p + p { margin-top: .9rem; }
+    .steps { list-style: none; padding: 0; margin-top: 1.2rem; display: grid; gap: 1rem; }
+    .steps li { padding-left: 1.4rem; position: relative; color: var(--body); }
+    /* Small maroon marker before each step */
+    .steps li::before { content: ""; position: absolute; left: 0; top: .62em; width: .5rem; height: .5rem; border-radius: 2px; background: var(--red); }
+    .steps strong { color: var(--ink); }
+
+    /* ===== Chart ===== */
+    .chart { margin-top: 1.4rem; background: var(--card); border: 1px solid var(--line); border-radius: 1.5rem; box-shadow: var(--shadow); padding: clamp(1rem, 3vw, 1.75rem); }
+    .chart svg { display: block; width: 100%; height: auto; }
+    .chart-note { margin-top: .9rem; font-size: .85rem; color: var(--muted); }
+
+    /* ===== Raw screenshot ===== */
+    .proof { margin: 1.2rem 0 0; }
+    .proof img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 1rem; box-shadow: var(--shadow); }
+    .proof a:hover img { border-color: var(--slate); }
+
+    /* ===== Before/after table: three columns ===== */
+    table.compare td:not(:first-child), table.compare th:not(:first-child) { width: 9.5rem; }
+    .proof + .proof { margin-top: 1.6rem; }
+    /* Small phone screenshot beside text */
+    .inline-shot { float: right; width: 11rem; height: auto; margin: .3rem 0 1rem 1.5rem; border: 1px solid var(--line); border-radius: .8rem; box-shadow: var(--shadow); }
+    @media (max-width: 40rem) { .inline-shot { float: none; display: block; margin: 1rem 0; width: 12rem; } }
+    .clear { clear: both; }
+    /* Wide sections keep their text at reading width; only images and tables use the full width */
+    section.wide > p, section.wide > ul { max-width: 44rem; }
+
+    /* ===== Results table ===== */
+    table { width: 100%; margin-top: 1.2rem; border-collapse: collapse; font-size: .98rem; }
+    th, td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--line); }
+    th { font-size: .82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    td:not(:first-child), th:not(:first-child) { text-align: right; white-space: nowrap; }
+    td b { color: var(--primary); }
+
+    /* ===== Data notes ===== */
+    .notes { margin-top: clamp(2.5rem, 6vw, 3.75rem); padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted); display: grid; gap: .5rem; max-width: 44rem; }
+
+    /* ===== Phones ===== */
+    @media (max-width: 40rem) {
+      .stats { grid-template-columns: 1fr; }
+      .page { border-radius: 1.4rem; }
+      th, td { padding: .6rem .5rem; }
+      td:not(:first-child) { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Top bar: your name goes back to the portfolio -->
+    <header class="topbar">
+      <a class="home" href="index.html">Mobin Emami</a>
+      <a class="back" href="index.html#case-studies">← All case studies</a>
+    </header>
+
+    <main>
+      <!-- ===== Header ===== -->
+      <div class="intro-block">
+        <div class="label">HVAC Center · Technical SEO · Dec 2026</div>
+        <h1>HC Speed: a custom performance plugin</h1>
+        <p class="lead">When HVAC Center lost its caching plugin, I replaced it with one built for the site's own templates. Mobile PageSpeed went to 99–100 and every mobile URL passed Core Web Vitals. When bots knocked the shop offline a week later, I added protection to the same plugin, and the shop has stayed up since.</p>
+      </div>
+
+      <!-- ===== Key numbers ===== -->
+      <div class="stats">
+        <div class="stat"><b>99–100</b><span>mobile PageSpeed score on key templates, up from 78–90</span></div>
+        <div class="stat"><b>−43 to −55%</b><span>Largest Contentful Paint on mobile</span></div>
+        <div class="stat"><b>0 → 680</b><span>mobile URLs rated "good" in Core Web Vitals</span></div>
+      </div>
+
+      <!-- ===== Problem ===== -->
+      <section>
+        <h2>The problem</h2>
+        <p>Search Console's Core Web Vitals report marked every mobile URL on the site as "needs improvement", mainly because the largest element on each page loaded too slowly. Then, on December 17, the site lost WP Rocket: the copies available crashed the site with server errors, so it had to come off, leaving the site with no caching at all.</p>
+        <img class="inline-shot" src="images/db-error-mobile.webp" width="591" height="470" loading="lazy"
+             alt="A phone showing hvaccenter.ca with the message: Error establishing a database connection">
+        <p>A week later a second problem appeared. Scrapers using thousands of IP addresses and fake browser signatures flooded the shop's product filter links. Every filter combination is a new page that has to be built from the database, so they used up all of the shop's database connections, and the old MyISAM table format made each request wait for the others. Over a weekend, visitors saw "Error establishing a database connection" for about two days.</p>
+        <div class="clear"></div>
+      </section>
+
+      <!-- ===== Approach ===== -->
+      <section class="wide">
+        <h2>My approach</h2>
+        <p>I worked from the Lighthouse and PageSpeed reports to list what was slowing each template down, defined what the plugin had to do, and built it with AI-assisted development. HC Speed went live on December 19, two days after WP Rocket came off. I then tested every change on the live site.</p>
+        <ul class="steps">
+          <li><strong>Show the first screen sooner.</strong> Each template (home, pages, blog posts, shop, categories, products) gets its own critical CSS, so the visible part draws before the full stylesheets load. The main image of each template is preloaded, and Google Fonts are hosted on the site.</li>
+          <li><strong>Move scripts out of the way without losing data.</strong> Tag Manager, ads tags, Clarity and the chat widget wait for the visitor's first scroll or tap, and every other script is deferred. Phone taps made before Tag Manager loads are queued and sent once it does, so lead tracking stays complete.</li>
+          <li><strong>Serve saved pages.</strong> A page cache with separate mobile copies, rebuilt from the sitemap after changes and renewed in the background, plus a one-year browser cache for images, fonts and scripts.</li>
+          <li><strong>Keep the shop up under load.</strong> After the outage I added overload protection: filter links from outside the site are turned away, only a few pages can be built at the same time, and if the database is down or busy, visitors get the last saved copy of the page. With no saved copy, they see a short "one moment" page that tells Google to come back later instead of an error.</li>
+        </ul>
+        <p>Around the plugin, I fixed the outage at its source: blocked outside filter links at the server and with a Cloudflare challenge, and converted the shop's database tables from MyISAM to InnoDB after a verified backup, so one slow request no longer locks a whole table.</p>
+      </section>
+
+      <!-- ===== Results ===== -->
+      <section class="wide">
+        <h2>Results</h2>
+        <p>Mobile PageSpeed tests on the three most important templates, each run with HC Speed and with its optimizations switched off for that one test:</p>
+
+        <table class="compare">
+          <thead><tr><th>Mobile, December 21</th><th>Without HC Speed</th><th>With HC Speed</th></tr></thead>
+          <tbody>
+            <tr><td>Homepage: score / LCP</td><td>79 / 3.9 s</td><td><b>99 / 1.8 s</b></td></tr>
+            <tr><td>City service page: score / LCP</td><td>78 / 3.8 s</td><td><b>100 / 1.7 s</b></td></tr>
+            <tr><td>Product page: score / LCP</td><td>90 / 2.8 s</td><td><b>99 / 1.6 s</b></td></tr>
+          </tbody>
+        </table>
+
+        <p>PageSpeed is a lab test. The real test is Core Web Vitals, which Google measures from real Chrome visitors. In late December, shortly after HC Speed went live, Search Console moved all of the site's mobile URLs from "needs improvement" to "good": 680 good URLs and none poor. Desktop was already good.</p>
+
+        <figure class="proof">
+          <a href="images/cwv-mobile.webp" target="_blank" rel="noopener">
+            <img src="images/cwv-mobile.webp" width="912" height="350" loading="lazy"
+                 alt="Search Console Core Web Vitals, mobile: URLs needing improvement until late December 2026, then 680 good URLs and none poor">
+          </a>
+          <figcaption class="chart-note">Search Console, Core Web Vitals, mobile, October – December 2026. Orange: URLs needing improvement. Green: good URLs.</figcaption>
+        </figure>
+
+        <p>The shop has had no outage since the overload protection and the database changes went live on December 27.</p>
+      </section>
+
+      <!-- ===== Proof ===== -->
+      <section class="wide">
+        <h2>The raw data</h2>
+        <p>The PageSpeed reports behind the table, without HC Speed on the left and with it on the right. The address bar shows which is which: <code>?nohcr=1</code> switches the plugin off for one test. Click any of them to see it full size.</p>
+        <figure class="proof">
+          <a href="images/pagespeed-home.webp" target="_blank" rel="noopener"><img src="images/pagespeed-home.webp" width="1852" height="647" loading="lazy" alt="PageSpeed Insights, homepage, mobile: 79 without HC Speed, 99 with it"></a>
+          <figcaption class="chart-note">Homepage</figcaption>
+        </figure>
+        <figure class="proof">
+          <a href="images/pagespeed-city.webp" target="_blank" rel="noopener"><img src="images/pagespeed-city.webp" width="1852" height="638" loading="lazy" alt="PageSpeed Insights, furnace repair Richmond Hill page, mobile: 78 without HC Speed, 100 with it"></a>
+          <figcaption class="chart-note">City service page (furnace repair, Richmond Hill)</figcaption>
+        </figure>
+        <figure class="proof">
+          <a href="images/pagespeed-prod.webp" target="_blank" rel="noopener"><img src="images/pagespeed-prod.webp" width="1852" height="635" loading="lazy" alt="PageSpeed Insights, furnace product page, mobile: 90 without HC Speed, 99 with it"></a>
+          <figcaption class="chart-note">Product page (Essential One 70K furnace)</figcaption>
+        </figure>
+      </section>
+
+      <!-- ===== Lesson ===== -->
+      <section>
+        <h2>What I'd do differently</h2>
+        <p>A cache only protects the pages it saves. The filter links were never cached, and that was exactly where the bots went. Before launching a cache now, I'd list which URLs bypass it and protect those first.</p>
+        <p>The outage also lasted two days because it started on a weekend and nobody was alerted. A free uptime monitor that sends an alert and would have cut that to minutes. It's the first thing I'd set up on any site I'm responsible for.</p>
+      </section>
+
+      <!-- ===== Data notes ===== -->
+      <div class="notes">
+        <p><strong>Sources:</strong> Google PageSpeed Insights (mobile, Lighthouse 13.8, December 21, 2026) and Google Search Console's Core Web Vitals report.</p>
+        <p><strong>What "without HC Speed" means:</strong> the same page with the plugin's optimizations switched off for that one test. It shows what the plugin adds, not the site's state before December: until December 17 the site ran WP Rocket.</p>
+        <p><strong>Core Web Vitals</strong> is based on real visitors' data over the previous 28 days, so it reflects the change gradually; PageSpeed scores vary a little from run to run.</p>
+        <p>Live dashboards are available on request during interviews.</p>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    // Show the page once both fonts are ready, or after 3 seconds at the most
+    (function () {
+      function show() { document.documentElement.classList.remove('fonts-loading'); }
+      if (document.fonts && document.fonts.load) {
+        Promise.all([
+          document.fonts.load('400 1em "Oranienbaum"'),
+          document.fonts.load('400 1em "Source Sans 3"')
+        ]).then(show, show);
+        setTimeout(show, 3000);
+      } else { show(); }
+    })();
+  </script>
+</body>
+</html>
