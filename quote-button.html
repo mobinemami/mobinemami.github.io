@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Request Button at HVAC Center | Mobin Emami</title>
+  <meta name="description" content="Case study: a three-step quote request form that brought HVAC Center 76 quote requests in ten weeks with no paid ads.">
+  <!-- Tells search engines not to list this page or follow its links -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f2eee8">
+  <!-- Same self-hosted fonts as the main page (fonts/ folder) -->
+  <link rel="preload" href="fonts/oranienbaum.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Keep the page hidden until the fonts are ready (same approach as the main page)
+    document.documentElement.classList.add('fonts-loading');
+  </script>
+  <style>
+    /* ===== Fonts ===== */
+    @font-face {
+      font-family: "Oranienbaum";
+      src: url("fonts/oranienbaum.woff2") format("woff2");
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      src: url("fonts/source-sans-3.woff2") format("woff2");
+      font-weight: 200 900; font-style: normal; font-display: swap;
+    }
+
+    /* ===== Colors and sizes (same palette as the main page) ===== */
+    :root {
+      --ink: #1d1412; --primary: #481914; --slate: #52626c; --red: #791f19; --sky: #94c2d0;
+      --body: #3b3431; --muted: #75706c; --outside: #f2eee8; --paper: #fbf9f6; --card: #ffffff;
+      --soft: #e6f0f3; --line: #e6e0d7;
+      --shadow: 0 1px 2px rgba(29, 20, 18, 0.04), 0 8px 20px -10px rgba(29, 20, 18, 0.16);
+      --gap: clamp(.75rem, 1.6vw, 1.5rem);
+    }
+
+    /* ===== Base ===== */
+    * { box-sizing: border-box; }
+    html { background: var(--outside); }
+    body, h1, h2, h3, p, ul { margin: 0; }
+    body {
+      font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--ink); line-height: 1.6; letter-spacing: -0.01em; font-size: 1.06rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    ::selection { background: #d4e7ee; color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--slate); outline-offset: 3px; border-radius: 6px; }
+    .fonts-loading body { visibility: hidden; }
+
+    /* ===== Page frame: same white-edged card as the main page, but it scrolls normally ===== */
+    .page {
+      width: min(100% - 2 * var(--gap), 60rem); margin: var(--gap) auto;
+      background: var(--paper); border: 5px solid #fff; border-radius: 2rem;
+      box-shadow: 0 20px 60px -24px rgba(29, 20, 18, 0.28);
+      padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
+    }
+
+    /* ===== Top bar: name (links home) and back link ===== */
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+    .home { font-family: "Oranienbaum", Georgia, "Times New Roman", serif; font-size: 1.6rem; line-height: 1; text-decoration: none; }
+    .back { font-size: .95rem; font-weight: 600; color: var(--slate); text-decoration: none; }
+    .back:hover, .home:hover { color: var(--primary); }
+
+    /* ===== Case study header ===== */
+    .intro-block { padding: clamp(2rem, 5vw, 3.25rem) 0 clamp(1.5rem, 4vw, 2.5rem); max-width: 44rem; }
+    .label { font-size: .82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+    h1 { margin-top: .6rem; font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.1; letter-spacing: -0.04em; }
+    .lead { margin-top: 1rem; font-size: clamp(1.1rem, 1.8vw, 1.25rem); color: var(--body); }
+
+    /* ===== Key numbers ===== */
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .stat { background: var(--card); border: 1px solid var(--line); border-radius: 1.25rem; box-shadow: var(--shadow); padding: 1.25rem 1.4rem; }
+    .stat b { display: block; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.1; font-weight: 800; color: var(--primary); letter-spacing: -0.03em; }
+    .stat span { display: block; margin-top: .4rem; font-size: .92rem; color: var(--muted); line-height: 1.4; }
+
+    /* ===== Sections ===== */
+    section { margin-top: clamp(2.5rem, 6vw, 3.75rem); max-width: 44rem; }
+    section.wide { max-width: none; }
+    h2 { font-size: clamp(1.45rem, 2.4vw, 1.8rem); line-height: 1.2; letter-spacing: -0.035em; }
+    section > p { margin-top: .8rem; color: var(--body); }
+    section > p + p { margin-top: .9rem; }
+    .steps { list-style: none; padding: 0; margin-top: 1.2rem; display: grid; gap: 1rem; }
+    .steps li { padding-left: 1.4rem; position: relative; color: var(--body); }
+    /* Small maroon marker before each step */
+    .steps li::before { content: ""; position: absolute; left: 0; top: .62em; width: .5rem; height: .5rem; border-radius: 2px; background: var(--red); }
+    .steps strong { color: var(--ink); }
+
+    /* ===== Chart ===== */
+    .chart { margin-top: 1.4rem; background: var(--card); border: 1px solid var(--line); border-radius: 1.5rem; box-shadow: var(--shadow); padding: clamp(1rem, 3vw, 1.75rem); }
+    .chart svg { display: block; width: 100%; height: auto; }
+    .chart-note { margin-top: .9rem; font-size: .85rem; color: var(--muted); }
+
+    /* ===== Raw screenshot ===== */
+    .proof { margin: 1.2rem 0 0; }
+    .proof img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 1rem; box-shadow: var(--shadow); }
+    .proof a:hover img { border-color: var(--slate); }
+
+    /* ===== Before/after table: three columns ===== */
+    table.compare td:not(:first-child), table.compare th:not(:first-child) { width: 9.5rem; }
+    .proof + .proof { margin-top: 1.6rem; }
+    /* Wide sections keep their text at reading width; only images and tables use the full width */
+    section.wide > p, section.wide > ul { max-width: 44rem; }
+
+    /* ===== Results table ===== */
+    table { width: 100%; margin-top: 1.2rem; border-collapse: collapse; font-size: .98rem; }
+    th, td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--line); }
+    th { font-size: .82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    td:not(:first-child), th:not(:first-child) { text-align: right; white-space: nowrap; }
+    td b { color: var(--primary); }
+
+    /* ===== Data notes ===== */
+    .notes { margin-top: clamp(2.5rem, 6vw, 3.75rem); padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted); display: grid; gap: .5rem; max-width: 44rem; }
+
+    /* ===== Phones ===== */
+    @media (max-width: 40rem) {
+      .stats { grid-template-columns: 1fr; }
+      .page { border-radius: 1.4rem; }
+      th, td { padding: .6rem .5rem; }
+      td:not(:first-child) { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Top bar: your name goes back to the portfolio -->
+    <header class="topbar">
+      <a class="home" href="index.html">Mobin Emami</a>
+      <a class="back" href="index.html#case-studies">← All case studies</a>
+    </header>
+
+    <main>
+      <!-- ===== Header ===== -->
+      <div class="intro-block">
+        <div class="label">HVAC Center · Lead generation · Oct–Dec 2026</div>
+        <h1>Quote request button: from idea to leads</h1>
+        <p class="lead">Visitors to HVAC Center's shop could only call or send a message. I designed a three-step quote form that asks what they need and how to reach them, so the company picks the right product for them. In its first ten weeks it brought in 76 quote requests, with no paid ads running.</p>
+      </div>
+
+      <!-- ===== Key numbers ===== -->
+      <div class="stats">
+        <div class="stat"><b>76</b><span>quote requests, October 21 to December 31</span></div>
+        <div class="stat"><b>78%</b><span>of requests sent from product pages</span></div>
+        <div class="stat"><b>2×</b><span>leads per 1,000 organic clicks, before vs. after</span></div>
+      </div>
+
+      <!-- ===== Problem ===== -->
+      <section>
+        <h2>The problem</h2>
+        <p>Search traffic to the shop was growing, but few visitors got in touch. The only ways to ask about a price were a phone call, the chat box or the contact form. From September 1 to October 20, that added up to 38 lead actions in 50 days: 20 call clicks, 14 chat clicks and 4 form messages.</p>
+        <p>The shop lists more than 700 products. To buy online, a visitor had to work out the exact model they needed, which most homeowners can't do. At the same time, the company's main promise is a quick free quote, and competitors' sites make it easy to ask for one. The site had no simple way to do that.</p>
+      </section>
+
+      <!-- ===== Approach ===== -->
+      <section class="wide">
+        <h2>My approach</h2>
+        <ul class="steps">
+          <li><strong>Ask for what people know, not for a model number.</strong> Step 1 asks what they need (heat pump, air conditioner, furnace, boiler or water heater), step 2 asks the size, with a "Not sure — help me choose" option, and step 3 asks where to send the quote. Phone or email is enough, not both.</li>
+          <li><strong>Remove the reasons not to ask.</strong> The form says "Get your free quote in 30 seconds", with no obligation and the free 1-year labour warranty shown on every step.</li>
+          <li><strong>Put it where buying decisions happen.</strong> A button in the header of every shop page, a sticky button on mobile and one under the Add to Cart button on product pages. Later I added it to the main site too.</li>
+          <li><strong>Make every request usable and measurable.</strong> Each request is saved in WordPress with the page it was sent from and emailed to the team. Spam is blocked without a CAPTCHA, and Google Tag Manager records when the form opens and when a request is sent, with the product type, size and source.</li>
+        </ul>
+        <p>I defined the steps, placement, design and admin view, and built the plugin with AI-assisted development. Then I tested it on the live site and fixed the problems it ran into: the shop's server blocked outgoing email, the button clashed with the System Builder's button on some product pages, and the chat bubble covered it on mobile.</p>
+
+        <!-- The three steps of the form (desktop steps 1–2, mobile step 3) -->
+        <figure class="proof">
+          <a href="images/quote-popup-steps.webp" target="_blank" rel="noopener">
+            <img src="images/quote-popup-steps.webp" width="1489" height="716" loading="lazy"
+                 alt="The three steps of the quote form: choose the product type, choose the size, then enter a name and a phone number or email">
+          </a>
+          <figcaption class="chart-note">The live form. Steps 1 and 2 on desktop, step 3 on mobile.</figcaption>
+        </figure>
+      </section>
+
+      <!-- ===== Results ===== -->
+      <section class="wide">
+        <h2>Results</h2>
+        <p style="max-width:44rem">The form went live on October 21. In the first two months it brought in 60 quote requests from 54 people, about one a day, and the other lead types grew too, so it added leads instead of replacing calls.</p>
+
+        <table class="compare">
+          <thead><tr><th>Lead actions</th><th>Sep 1 – Oct 20</th><th>Oct 21 – Dec 21</th></tr></thead>
+          <tbody>
+            <tr><td>Quote requests (new form)</td><td>–</td><td><b>60</b></td></tr>
+            <tr><td>Call clicks</td><td>20</td><td>64</td></tr>
+            <tr><td>Chat clicks</td><td>14</td><td>26</td></tr>
+            <tr><td>Contact form messages</td><td>4</td><td>11</td></tr>
+            <tr><td>Lead actions per day</td><td>0.8</td><td><b>2.6</b></td></tr>
+            <tr><td>Organic clicks per day</td><td>48</td><td>79</td></tr>
+            <tr><td>Lead actions per 1,000 organic clicks</td><td>16</td><td><b>33</b></td></tr>
+          </tbody>
+        </table>
+
+        <p style="max-width:44rem">Traffic rose over the same period, as the heating season started, so the fairest comparison is the last row: for every 1,000 organic clicks, the site got about twice as many leads after the form went live.</p>
+
+        <table>
+          <thead><tr><th>Where the 60 requests were sent from</th><th>Requests</th></tr></thead>
+          <tbody>
+            <tr><td>Product pages</td><td><b>47 (78%)</b></td></tr>
+            <tr><td>Category and filter pages</td><td>8</td></tr>
+            <tr><td>System Builder</td><td>4</td></tr>
+            <tr><td>Checkout</td><td>1</td></tr>
+          </tbody>
+        </table>
+        <p style="max-width:44rem">Most requests came from product pages, the roughly 550 pages I built for organic search (see the <a href="hvac-growth.html">organic growth case study</a>). By December 31 the total had reached 76.</p>
+      </section>
+
+      <!-- ===== Proof ===== -->
+      <section class="wide">
+        <h2>The raw data</h2>
+        <p>The latest requests as they appear in WordPress, with each customer's name and contact details hidden. Click it to see it full size.</p>
+        <figure class="proof">
+          <a href="images/quote-requests-admin.webp" target="_blank" rel="noopener">
+            <img src="images/quote-requests-admin.webp" width="1702" height="750" loading="lazy"
+                 alt="The Quote Requests list in WordPress, showing the product page each request was sent from and its date, with names and contact details blurred">
+          </a>
+          <figcaption class="chart-note">WordPress, Quote Requests list, December 19–29, 2026. Names and contact details blurred for privacy.</figcaption>
+        </figure>
+      </section>
+
+      <!-- ===== Lesson ===== -->
+      <section>
+        <h2>What I'd do differently</h2>
+        <p>I launched the form before its Google Analytics event was connected, which only happened in mid-December. The form's own records kept every request, so no lead was lost, but for the first seven weeks I can't tell which channel each request came from. Next time, tracking goes live on the same day as the feature.</p>
+        <p>A quote request is also not a sale. The website's part ends when the request arrives, and what happens after it, a visit, a final quote, an installation, isn't tracked yet. Connecting those steps is the next thing to measure, because it shows which requests turn into revenue.</p>
+      </section>
+
+      <!-- ===== Data notes ===== -->
+      <div class="notes">
+        <p><strong>Sources:</strong> quote requests from the form's own records in WordPress (test submissions removed); call clicks, chat clicks and form messages from GA4; organic clicks from Google Search Console, with Nov 1–5 left out because of automated clicks.</p>
+        <p><strong>What counts:</strong> call and chat clicks are taps on those buttons, not completed calls or chats. The 60 requests include 6 people who sent a second request. No paid ads ran during either period.</p>
+        <p><strong>The per-1,000 figure:</strong> leads come from every channel while the clicks are organic search only, so it's a rough measure of how well visits turn into leads, not an exact conversion rate.</p>
+        <p>Live dashboards are available on request during interviews.</p>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    // Show the page once both fonts are ready, or after 3 seconds at the most
+    (function () {
+      function show() { document.documentElement.classList.remove('fonts-loading'); }
+      if (document.fonts && document.fonts.load) {
+        Promise.all([
+          document.fonts.load('400 1em "Oranienbaum"'),
+          document.fonts.load('400 1em "Source Sans 3"')
+        ]).then(show, show);
+        setTimeout(show, 3000);
+      } else { show(); }
+    })();
+  </script>
+</body>
+</html>
