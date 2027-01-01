@@ -4,13 +4,12 @@
   <meta charset="UTF-8">
   <!-- Makes the page fit phone screens -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Organic Growth at HVAC Center | Mobin Emami</title>
-  <meta name="description" content="Case study: growing HVAC Center's organic search from 3 to 80 daily clicks with product pages, Merchant Center and blog optimization.">
+  <title>Growing Organic Search for HVAC Center's Website</title>
+  <meta name="description" content="How I used search intent, transparent pricing and a catalogue of over 550 products to grow HVAC Center’s organic search traffic from 3 to about 80 clicks a day.">
   <!-- Tells search engines not to list this page or follow its links -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#f2eee8">
   <!-- Same self-hosted fonts as the main page (fonts/ folder) -->
-  <link rel="preload" href="fonts/oranienbaum.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     // Keep the page hidden until the fonts are ready (same approach as the main page)
@@ -18,11 +17,6 @@
   </script>
   <style>
     /* ===== Fonts ===== */
-    @font-face {
-      font-family: "Oranienbaum";
-      src: url("fonts/oranienbaum.woff2") format("woff2");
-      font-weight: 400; font-style: normal; font-display: swap;
-    }
     @font-face {
       font-family: "Source Sans 3";
       src: url("fonts/source-sans-3.woff2") format("woff2");
@@ -60,42 +54,39 @@
       padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
     }
 
-    /* ===== Top bar: name (links home) and back link ===== */
-    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
-    .home { font-family: "Oranienbaum", Georgia, "Times New Roman", serif; font-size: 1.6rem; line-height: 1; text-decoration: none; }
+    /* ===== Portfolio navigation ===== */
+    .topbar { display: flex; align-items: center; }
     .back { font-size: .95rem; font-weight: 600; color: var(--slate); text-decoration: none; }
-    .back:hover, .home:hover { color: var(--primary); }
+    .back:hover { color: var(--primary); }
 
     /* ===== Case study header ===== */
-    .intro-block { padding: clamp(2rem, 5vw, 3.25rem) 0 clamp(1.5rem, 4vw, 2.5rem); max-width: 44rem; }
-    .label { font-size: .82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
-    h1 { margin-top: .6rem; font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.1; letter-spacing: -0.04em; }
+    .intro-block { padding-top: clamp(1.25rem, 3vw, 2rem); max-width: 44rem; }
+    h1 { text-wrap: balance; font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.1; letter-spacing: -0.04em; }
     .lead { margin-top: 1rem; font-size: clamp(1.1rem, 1.8vw, 1.25rem); color: var(--body); }
 
-    /* ===== Key numbers ===== */
-    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-    .stat { background: var(--card); border: 1px solid var(--line); border-radius: 1.25rem; box-shadow: var(--shadow); padding: 1.25rem 1.4rem; }
-    .stat b { display: block; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.1; font-weight: 800; color: var(--primary); letter-spacing: -0.03em; }
-    .stat span { display: block; margin-top: .4rem; font-size: .92rem; color: var(--muted); line-height: 1.4; }
-
-    /* ===== Sections ===== */
-    section { margin-top: clamp(2.5rem, 6vw, 3.75rem); max-width: 44rem; }
-    section.wide { max-width: none; }
+    /* ===== Story ===== */
+    .story { max-width: 44rem; }
+    .story p { margin-top: 1rem; color: var(--body); }
+    .story a { color: var(--primary); text-underline-offset: .18em; }
+    .story a:hover { color: var(--red); }
+    section { margin-top: clamp(2rem, 4vw, 2.9rem); }
     h2 { font-size: clamp(1.45rem, 2.4vw, 1.8rem); line-height: 1.2; letter-spacing: -0.035em; }
-    section > p { margin-top: .8rem; color: var(--body); }
-    section > p + p { margin-top: .9rem; }
-    .steps { list-style: none; padding: 0; margin-top: 1.2rem; display: grid; gap: 1rem; }
-    .steps li { padding-left: 1.4rem; position: relative; color: var(--body); }
-    /* Small maroon marker before each step */
-    .steps li::before { content: ""; position: absolute; left: 0; top: .62em; width: .5rem; height: .5rem; border-radius: 2px; background: var(--red); }
-    .steps strong { color: var(--ink); }
+    .wide > p { max-width: 44rem; margin-top: 1rem; color: var(--body); }
 
     /* ===== Chart ===== */
-    .chart { margin-top: 1.4rem; background: var(--card); border: 1px solid var(--line); border-radius: 1.5rem; box-shadow: var(--shadow); padding: clamp(1rem, 3vw, 1.75rem); }
+    .chart { margin: 1.4rem 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 1.5rem; box-shadow: var(--shadow); padding: clamp(1rem, 3vw, 1.75rem); }
     .chart svg { display: block; width: 100%; height: auto; }
-    .chart-note { margin-top: .9rem; font-size: .85rem; color: var(--muted); }
+    .chart-note { margin-top: .8rem; font-size: .92rem; color: var(--slate); }
 
-    /* ===== Raw screenshot ===== */
+    /* ===== Search Console screenshots ===== */
+    .proof figcaption { font-size: 1rem; font-weight: 600; margin-bottom: .5rem; }
+    .proof a { display: block; }
+    .proof .pending { display: none; }
+    .proof.missing a { display: none; }
+    .proof.missing .pending {
+      display: block; padding: 1.1rem; text-align: center; font-size: .92rem;
+      color: var(--slate); border: 1px dashed #b5c1c8; border-radius: 1rem; background: var(--card);
+    }
     .proof { margin: 1.2rem 0 0; }
     .proof img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 1rem; box-shadow: var(--shadow); }
     .proof a:hover img { border-color: var(--slate); }
@@ -103,8 +94,9 @@
     /* ===== Results table ===== */
     table { width: 100%; margin-top: 1.2rem; border-collapse: collapse; font-size: .98rem; }
     th, td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--line); }
-    th { font-size: .82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    thead th { font-size: .82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
     td:not(:first-child), th:not(:first-child) { text-align: right; white-space: nowrap; }
+    tbody th { font-weight: 400; color: var(--body); }
     td b { color: var(--primary); }
 
     /* ===== Data notes ===== */
@@ -112,61 +104,50 @@
 
     /* ===== Phones ===== */
     @media (max-width: 40rem) {
-      .stats { grid-template-columns: 1fr; }
+      .chart { padding: .85rem .45rem; }
+      .chart-note { padding-inline: .35rem; }
+      .chart svg g[font-size] { font-size: 22px; }
+      table { font-size: .91rem; }
       .page { border-radius: 1.4rem; }
-      th, td { padding: .6rem .5rem; }
-      td:not(:first-child) { white-space: normal; }
+      th, td { padding: .6rem .25rem; }
+      th:not(:first-child), td:not(:first-child) { white-space: normal; }
     }
   </style>
 </head>
 <body>
   <div class="page">
 
-    <!-- Top bar: your name goes back to the portfolio -->
     <header class="topbar">
-      <a class="home" href="index.html">Mobin Emami</a>
-      <a class="back" href="index.html#case-studies">← All case studies</a>
+      <a class="back" href="https://mobinemami.github.io/#case-studies"><span aria-hidden="true">←</span> Back</a>
     </header>
 
     <main>
-      <!-- ===== Header ===== -->
       <div class="intro-block">
-        <div class="label">HVAC Center · Organic growth · Apr–Dec 2026</div>
-        <h1>Growing organic search with product pages and Merchant Center</h1>
-        <p class="lead">HVAC Center is a heating and cooling company in Richmond Hill, Ontario. When I joined as its SEO and digital marketing specialist, the site got about 3 clicks a day from Google. By December it was getting about 80.</p>
+        <h1>Growing Organic Search for HVAC Center's Website</h1>
+        <p class="lead">This was my first local SEO project in the Greater Toronto Area. We were a small team competing with HVAC companies that had spent years building their local reputations.</p>
       </div>
 
-      <!-- ===== Key numbers ===== -->
-      <div class="stats">
-        <div class="stat"><b>3 → 80</b><span>daily organic clicks, April to December</span></div>
-        <div class="stat"><b>~550</b><span>product pages built; product pages now bring about half of all clicks</span></div>
-        <div class="stat"><b>+45%</b><span>click rate on the optimized blog posts</span></div>
+      <div class="story">
+        <p>Two distinct search intents emerged from my keyword research. Product searches often reflected commercial intent, with buyers comparing models and prices. Local repair searches were more transactional, with customers looking for a technician they could book. Since the shop already covered product searches, I started with repairs.</p>
+        <p>I mapped repair keywords to the cities we served and built 59 local service pages targeting queries like “furnace repair in Richmond Hill.” Week after week, impressions grew, but clicks barely moved.</p>
       </div>
 
-      <!-- ===== Starting point ===== -->
-      <section>
-        <h2>The problem</h2>
-        <p>In April 2026 the site had a small shop with a few older products, a set of furnace troubleshooting blog posts and almost no search traffic: 96 clicks for the whole month. The company sells and installs HVAC equipment across the Greater Toronto Area and wasn't running paid ads, so it needed search traffic that could turn into quote requests.</p>
+      <section class="story">
+        <h2>Building Authority Through a Product Hub</h2>
+        <p>I went back to our competitors’ websites to see where we could stand out. Many of their product pages listed detailed specifications, but buyers still had to request a quote to find out the price.</p>
+        <p>Moreover, with a small team and no paid advertising costs, we could offer the lowest prices on comparable models. I made low, transparent pricing our unique selling proposition. I led each product page with the model, price and key specifications so buyers could compare their options at a glance.</p>
+        <p>Ultimately, I added over 550 products to the shop, and I set up our Google Business Profile and free product listings in Google Merchant Center. I also revised the titles and meta descriptions of our existing troubleshooting articles and added internal links to relevant products and repair services.</p>
+        <p>As the catalogue grew, I built the <a href="index.html#projects">HVAC System Builder</a>, a WooCommerce plugin that helps customers pair compatible indoor and outdoor units.</p>
       </section>
 
-      <!-- ===== What I did ===== -->
-      <section>
-        <h2>My approach</h2>
-        <ul class="steps">
-          <li><strong>Built about 550 product pages.</strong> The pages have copy written for Ontario buyers, spec tables and product attributes, so they can rank for model-level searches like "60000 btu furnace".</li>
-          <li><strong>Set up Merchant Center free listings.</strong> This put the products, with price and stock details, into Google's shopping results at no ad cost.</li>
-          <li><strong>Optimized the existing blog posts.</strong> The furnace troubleshooting posts were already live. In June I rewrote their titles and meta descriptions, added internal links to service and product pages, and added call-to-action sections.</li>
-        </ul>
-      </section>
+      <section class="wide" aria-labelledby="clicks">
+        <h2 id="clicks">From 3 to About 80 Organic Clicks a day</h2>
+        <p>In April, the site received 96 organic clicks for the entire month. Less than three months after I shifted my focus to the shop, we passed 50 clicks in a single day for the first time.</p>
+        <p>Over the first 19 days of December, we averaged nearly 80 clicks a day. Product pages accounted for roughly half of our organic clicks. Seasonal demand for furnaces likely contributed to the increase as well.</p>
+        <p>By late December, I’d also started seeing AI search platforms recommend HVAC Center in response to product-related queries.</p>
 
-      <!-- ===== Results ===== -->
-      <section class="wide">
-        <h2>Results</h2>
-        <p>Organic clicks grew every month from April to November, and 96–99% of them came from searches that didn't include the company name.</p>
-
-        <!-- Bar chart: average daily clicks per month (Search Console) -->
-        <figure class="chart" style="margin-left:0;margin-right:0">
-          <svg viewBox="0 0 640 282" role="img" aria-label="Average daily organic clicks per month, April to December 2026: 3.2, 5.1, 14.5, 20.8, 26.4, 42.2, 61.3, 82.5 and 78.6.">
+        <figure class="chart">
+          <svg viewBox="0 0 640 288" role="img" aria-label="Average daily organic clicks per month, April to December 2026: 3.2, 5.1, 14.5, 20.8, 26.4, 42.2, 61.3, 82.5 and 78.6.">
             <!-- Grid lines at 0, 20, 40, 60, 80 -->
             <g stroke="#e6e0d7" stroke-width="1">
               <line x1="48" y1="250" x2="628" y2="250"/><line x1="48" y1="200" x2="628" y2="200"/>
@@ -199,58 +180,81 @@
             <g fill="#75706c" font-size="16" font-family="inherit" text-anchor="middle">
               <text x="82" y="274">Apr</text><text x="146" y="274">May</text><text x="210" y="274">Jun</text>
               <text x="274" y="274">Jul</text><text x="338" y="274">Aug</text><text x="402" y="274">Sep</text>
-              <text x="466" y="274">Oct</text><text x="530" y="274">Nov*</text><text x="594" y="274">Dec*</text>
+              <text x="466" y="274">Oct</text><text x="530" y="274">Nov</text><text x="594" y="274">Dec</text>
             </g>
           </svg>
-          <figcaption class="chart-note">Average daily clicks from Google Search, by month. * November leaves out Nov 1–5 (automated clicks, see the notes below). December runs to Dec 19.</figcaption>
+          <figcaption class="chart-note">Average daily clicks from Google Search, rounded to the nearest click. The last two bars cover November 6–30 and December 1–19, 2026.</figcaption>
         </figure>
 
-        <table>
-          <thead><tr><th>Result</th><th>Apr 1 – Dec 19, 2026</th></tr></thead>
+        <table aria-label="Google Search performance in 2026">
+          <thead><tr><th scope="col">Google Search</th><th scope="col">Apr 1 – Dec 19, 2026</th></tr></thead>
           <tbody>
-            <tr><td>Organic clicks</td><td><b>8,875</b></td></tr>
-            <tr><td>Share of clicks going to product pages</td><td><b>46–53%</b></td></tr>
-            <tr><td>Clicks from Merchant Center listings</td><td><b>1,436</b> at a 12–16% click rate</td></tr>
-            <tr><td>Clicks from product rich results (price and stock shown in search)</td><td><b>2,237</b></td></tr>
-            <tr><td>Optimized blog posts: click rate</td><td><b>0.58% → 0.84%</b></td></tr>
-            <tr><td>Optimized blog posts: average position</td><td><b>8 → 6</b></td></tr>
+            <tr><th scope="row">Total organic clicks</th><td><b>8,875</b></td></tr>
+            <tr><th scope="row">Clicks from searches without our company name</th><td><b>96–99%</b></td></tr>
+            <tr><th scope="row">Share of clicks going to product pages</th><td><b>46–53%</b></td></tr>
+            <tr><th scope="row">Click-through rate on the blog posts I updated</th><td><b>0.58% → 0.84%</b></td></tr>
+            <tr><th scope="row">Average position of those posts</th><td><b>8 → 6</b></td></tr>
+          </tbody>
+        </table>
+        <table aria-label="Product results in Google Search">
+          <thead><tr><th scope="col">Product results</th><th scope="col">Jan 31 – Dec 19, 2026</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Clicks on merchant listings</th><td><b>1,436</b></td></tr>
+            <tr><th scope="row">Merchant listing click-through rate</th><td><b>12–16%</b></td></tr>
+            <tr><th scope="row">Clicks on product snippets</th><td><b>2,237</b></td></tr>
           </tbody>
         </table>
 
-        <p style="max-width:44rem">The traffic also turned into leads. From September 1, when GA4 tracking began, to December 21, organic search brought 112 of the site's 175 tracked lead actions (calls, chats, quote requests and forms): 64%, more than every other channel combined.</p>
-
-        <p style="max-width:44rem">Furnace searches rise in winter, so part of the growth from spring to December is seasonal. Growth within the same season points to the work itself: average daily clicks rose from 42 in September to 61 in October. On the blog posts, the click rate went up right after the title and description changes in June, before the heating season began.</p>
+        <p>From September 1 to December 21, organic search accounted for 112 of the 175 calls, chats, quote requests and form submissions we tracked in Google Analytics (64%).</p>
       </section>
 
-      <!-- ===== Proof: the raw Search Console view behind the chart above ===== -->
-      <section class="wide">
-        <h2>The raw data</h2>
-        <p>This is the unedited Search Console view the numbers above come from. Click it to see it full size.</p>
+      <section class="wide" aria-labelledby="gsc">
+        <h2 id="gsc">The Raw Data</h2>
+        <p>From November 1 to 5, Search Console recorded hundreds of clicks with no corresponding increase in Google Analytics sessions or server requests. I suspected automated traffic and excluded those five days from the figures above. The full-year screenshot includes the spike.</p>
+<p>Here you can check out the raw screenshots from HVAC Center's Google Search Console dashboard:</p>
+
+        <!-- Keep the original screenshot and add the two new WebP files to images/. -->
         <figure class="proof">
+          <figcaption>January 31 – October 31</figcaption>
           <a href="images/hvac-gsc-performance.webp" target="_blank" rel="noopener">
-            <img src="images/hvac-gsc-performance.webp" width="1524" height="520" loading="lazy"
-                 alt="Google Search Console Performance report for hvaccenter.ca, January 31 to October 31, 2026, weekly clicks and impressions">
+            <img src="images/hvac-gsc-performance.webp" loading="lazy" alt="Weekly clicks and impressions for hvaccenter.ca from January 31 to October 31, 2026"
+                 onerror="this.closest('figure').classList.add('missing')">
           </a>
-          <figcaption class="chart-note">Search Console, January 31 – October 31, 2026, weekly. Clicks in blue (left scale), impressions in purple (right scale). The range stops at October 31 to leave out the automated clicks of Nov 1–5; November and December are in the chart above.</figcaption>
+          <span class="pending">Search Console screenshot coming soon</span>
         </figure>
+        <figure class="proof">
+          <figcaption>November 6 – December 31</figcaption>
+          <a href="images/hvac-gsc-nov-dec.webp" target="_blank" rel="noopener">
+            <img src="images/hvac-gsc-nov-dec.webp" loading="lazy" alt="Google Search Console performance for hvaccenter.ca from November 6 to December 31, 2026"
+                 onerror="this.closest('figure').classList.add('missing')">
+          </a>
+          <span class="pending">Search Console screenshot coming soon</span>
+        </figure>
+        <figure class="proof">
+          <figcaption>January 1 – December 31 · Including the November spike</figcaption>
+          <a href="images/hvac-gsc-full-year.webp" target="_blank" rel="noopener">
+            <img src="images/hvac-gsc-full-year.webp" loading="lazy" alt="Google Search Console performance for hvaccenter.ca throughout 2026, including the spike in early November"
+                 onerror="this.closest('figure').classList.add('missing')">
+          </a>
+          <span class="pending">Search Console screenshot coming soon</span>
+        </figure>
+
       </section>
 
-      <!-- ===== Lesson ===== -->
-      <section>
-        <h2>What didn't work, and the lesson</h2>
-        <p>I also built 59 city and service pages for searches like "furnace repair" plus a GTA town name. They became visible, with about 60% of the site's impressions, but they brought only 2% of clicks, at an average position of about 41.</p>
-        <p>Internal linking wasn't the cause: these pages already get a median of 135 internal links each. The gap is local authority. Searches like these are won mostly through the Google Maps results, reviews and local links, where established competitors have years of history. The lesson: for local service searches, more pages wouldn't close that gap. Local authority would, so the next step is the Google Business Profile and reviews.</p>
+      <section class="story">
+        <h2>Would I build all 59 pages again?</h2>
+        <p>No. Those pages accounted for about 60% of the site’s impressions but only 2% of its clicks.</p>
+        <p>I’d used keyword research to build a landing page for every service and city we wanted to target. In trying to cover the entire GTA, I’d built a website for a company we hadn’t grown into yet.</p>
+        <p>I’d start by building our reputation in the communities we could serve best and promoting the advantage we already had, competitive prices customers could compare online. I’d add new service pages as we earned reviews and built local authority.</p>
       </section>
-
-      <!-- ===== Data notes ===== -->
-      <div class="notes">
-        <p><strong>Sources:</strong> Google Search Console (Performance report, web search), April 1 – December 19, 2026; GA4 (key events by channel), September 1 – December 21, 2026.</p>
-        <p><strong>Shopping numbers:</strong> the Merchant listing and product snippet totals come from exports starting January 31, so they include the weeks before April, when the whole site got only 134 clicks.</p>
-        <p><strong>Excluded data:</strong> Nov 1–5 are left out of every number. Search Console recorded a spike of clicks on those days with no matching GA4 sessions, which points to automated, non-human clicks.</p>
-        <p><strong>My work vs. what existed:</strong> most product pages, the city pages and the price guides are mine. The troubleshooting blog posts and some older products existed before April; on those I changed titles, descriptions, internal links and calls to action.</p>
-        <p>Live dashboards are available on request during interviews.</p>
-      </div>
     </main>
+
+    <footer class="notes" aria-label="Sources">
+      <p><strong>Sources</strong></p>
+      <p>Google Search Console · Web search, Apr 1 – Dec 19, 2026 · Product results, Jan 31 – Dec 19, 2026</p>
+      <p>Google Analytics 4 · Key events by channel, Sep 1 – Dec 21, 2026</p>
+      <p>HVAC Center server logs · Nov 1–5, 2026</p>
+    </footer>
 
   </div>
 
@@ -260,7 +264,7 @@
       function show() { document.documentElement.classList.remove('fonts-loading'); }
       if (document.fonts && document.fonts.load) {
         Promise.all([
-          document.fonts.load('400 1em "Oranienbaum"'),
+          document.fonts.load('700 1em "Source Sans 3"'),
           document.fonts.load('400 1em "Source Sans 3"')
         ]).then(show, show);
         setTimeout(show, 3000);
