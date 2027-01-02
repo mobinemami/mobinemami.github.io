@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planning Saadatrent's Dubai Car Rental Website</title>
+  <meta name="description" content="How I planned Saadatrent's Dubai car rental website, from about 10,000 raw keywords to 38 intent clusters, a URL structure, writer briefs and about 30 landing pages.">
+  <!-- Tells search engines not to list this page or follow its links -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f2eee8">
+  <!-- Same self-hosted fonts as the main page (fonts/ folder) -->
+  <link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Keep the page hidden until the fonts are ready (same approach as the main page)
+    document.documentElement.classList.add('fonts-loading');
+  </script>
+  <style>
+    /* ===== Fonts ===== */
+    @font-face {
+      font-family: "Source Sans 3";
+      src: url("fonts/source-sans-3.woff2") format("woff2");
+      font-weight: 200 900; font-style: normal; font-display: swap;
+    }
+
+    /* ===== Colors and sizes (same palette as the main page) ===== */
+    :root {
+      --ink: #1d1412; --primary: #481914; --slate: #52626c; --red: #791f19; --sky: #94c2d0;
+      --body: #3b3431; --muted: #75706c; --outside: #f2eee8; --paper: #fbf9f6; --card: #ffffff;
+      --soft: #e6f0f3; --line: #e6e0d7;
+      --shadow: 0 1px 2px rgba(29, 20, 18, 0.04), 0 8px 20px -10px rgba(29, 20, 18, 0.16);
+      --gap: clamp(.75rem, 1.6vw, 1.5rem);
+    }
+
+    /* ===== Base ===== */
+    * { box-sizing: border-box; }
+    html { background: var(--outside); }
+    body, h1, h2, h3, p, ul { margin: 0; }
+    body {
+      font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--ink); line-height: 1.6; letter-spacing: -0.01em; font-size: 1.06rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    ::selection { background: #d4e7ee; color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--slate); outline-offset: 3px; border-radius: 6px; }
+    .fonts-loading body { visibility: hidden; }
+
+    /* ===== Page frame: same white-edged card as the main page, but it scrolls normally ===== */
+    .page {
+      width: min(100% - 2 * var(--gap), 60rem); margin: var(--gap) auto;
+      background: var(--paper); border: 5px solid #fff; border-radius: 2rem;
+      box-shadow: 0 20px 60px -24px rgba(29, 20, 18, 0.28);
+      padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
+    }
+
+    /* ===== Portfolio navigation ===== */
+    .topbar { display: flex; align-items: center; }
+    .back { font-size: .95rem; font-weight: 600; color: var(--slate); text-decoration: none; }
+    .back:hover { color: var(--primary); }
+
+    /* ===== Case study header ===== */
+    .intro-block { padding-top: clamp(1.25rem, 3vw, 2rem); max-width: 44rem; }
+    h1 { text-wrap: balance; font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.1; letter-spacing: -0.04em; }
+    .lead { margin-top: 1rem; font-size: clamp(1.1rem, 1.8vw, 1.25rem); color: var(--body); }
+
+    /* ===== Story ===== */
+    .story { max-width: 44rem; }
+    .story p { margin-top: 1rem; color: var(--body); }
+    .story a { color: var(--primary); text-underline-offset: .18em; }
+    .story a:hover { color: var(--red); }
+    section { margin-top: clamp(2rem, 4vw, 2.9rem); }
+    h2 { font-size: clamp(1.45rem, 2.4vw, 1.8rem); line-height: 1.2; letter-spacing: -0.035em; }
+    .wide > p { max-width: 44rem; margin-top: 1rem; color: var(--body); }
+
+    /* ===== Chart ===== */
+    .chart { margin: 1.4rem 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 1.5rem; box-shadow: var(--shadow); padding: clamp(1rem, 3vw, 1.75rem); }
+    .chart svg { display: block; width: 100%; height: auto; }
+    .chart-note { margin-top: .8rem; font-size: .92rem; color: var(--slate); }
+
+    /* ===== Search Console screenshots ===== */
+    .proof figcaption { font-size: 1rem; font-weight: 600; margin-bottom: .5rem; }
+    .proof a { display: block; }
+    .proof .pending { display: none; }
+    .proof.missing a { display: none; }
+    .proof.missing .pending {
+      display: block; padding: 1.1rem; text-align: center; font-size: .92rem;
+      color: var(--slate); border: 1px dashed #b5c1c8; border-radius: 1rem; background: var(--card);
+    }
+    .proof { margin: 1.2rem 0 0; }
+    .proof img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 1rem; box-shadow: var(--shadow); }
+    .proof a:hover img { border-color: var(--slate); }
+
+    /* ===== Results table ===== */
+    table { width: 100%; margin-top: 1.2rem; border-collapse: collapse; font-size: .98rem; }
+    th, td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--line); }
+    thead th { font-size: .82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    td:not(:first-child), th:not(:first-child) { text-align: right; white-space: nowrap; }
+    tbody th { font-weight: 400; color: var(--body); }
+    td b { color: var(--primary); }
+
+    /* ===== Data notes ===== */
+    .notes { margin-top: clamp(2.5rem, 6vw, 3.75rem); padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted); display: grid; gap: .5rem; max-width: 44rem; }
+
+    /* ===== Phones ===== */
+    @media (max-width: 40rem) {
+      .chart { padding: .85rem .45rem; }
+      .chart-note { padding-inline: .35rem; }
+      .chart svg g[font-size] { font-size: 22px; }
+      table { font-size: .91rem; }
+      .page { border-radius: 1.4rem; }
+      th, td { padding: .6rem .25rem; }
+      th:not(:first-child), td:not(:first-child) { white-space: normal; }
+    }
+
+    /* ===== Downloadable samples ===== */
+    .downloads { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: .6rem; max-width: 44rem; }
+    .downloads a { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; padding: .85rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: 1rem; text-decoration: none; color: var(--ink); font-weight: 600; box-shadow: var(--shadow); }
+    .downloads a:hover { border-color: var(--slate); color: var(--primary); }
+    .downloads span { font-weight: 400; font-size: .88rem; color: var(--muted); white-space: nowrap; }
+
+    /* ===== Side-by-side screenshots ===== */
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: start; }
+    @media (max-width: 40rem) { .pair { grid-template-columns: 1fr; } }
+    table.kw td:first-child { white-space: normal; }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header class="topbar">
+      <a class="back" href="https://mobinemami.github.io/#case-studies"><span aria-hidden="true">←</span> Back</a>
+    </header>
+
+    <main>
+      <div class="intro-block">
+        <h1>Planning Saadatrent's Dubai Car Rental Website</h1>
+        <p class="lead">Saadatrent, a car rental company, was launching an English website for Dubai, saadatrent.ae. It was my first full SEO project on my own: I planned the site from keyword research to writer briefs, and led a team of two writers through the first 30 landing pages.</p>
+      </div>
+
+      <section class="story">
+        <h2>From 10,000 Keywords to 38 Intent Clusters</h2>
+        <p>I started by collecting keywords one by one, for every way someone might look for a rental car in Dubai, and ended up with nearly 10,000 of them. Most of my time went into cleaning that list: removing unrelated searches, competitors' brand names and duplicates. What was left were 1,652 keywords, each with its search volume, difficulty and trend.</p>
+        <p>I then grouped them by intent into 38 clusters. People searched by area ("rent a car Al Karama"), by rental period, by car type, and by rental terms. Some of those terms were big searches on their own: "rent a car dubai no deposit" alone had about 5,800 searches a month.</p>
+      </section>
+
+      <section class="wide">
+        <table class="kw" aria-label="Keywords from the without-deposit cluster">
+          <thead><tr><th scope="col">From the "without deposit" cluster</th><th scope="col">Searches a month</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">rent a car dubai no deposit</th><td><b>5,800</b></td></tr>
+            <tr><th scope="row">rent a car dubai without deposit</th><td>1,800</td></tr>
+            <tr><th scope="row">car rental dubai no security deposit</th><td>1,800</td></tr>
+            <tr><th scope="row">rent a car without security deposit in dubai</th><td>1,200</td></tr>
+            <tr><th scope="row">no deposit car rental dubai</th><td>410</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="story">
+        <h2>A Site Structure Built on Those Clusters</h2>
+        <p>The clusters became the site's hierarchy. One hub, <code>/car-rental-dubai/</code>, with page families under it for areas, car types, rental periods, chauffeur or self-drive, and rental terms such as renting without a deposit or a credit card. The fleet was organized by brand, and the blog and information pages sat around them. Every page got its URL and its place in the menu before anything was written.</p>
+        <p>I designed the main page in Figma as a wireframe, so the developer and the writers could see how a landing page should work: the reservation box first, then why to choose Saadatrent, the fleet, and the sections that answer the rest of the visitor's questions.</p>
+        <p>The internal links followed the same logic. Each page links up to its hub and across to pages that are semantically close: an area page points to car types, the chauffeur service and nearby areas, and the blog points back to the pages that take bookings.</p>
+      </section>
+
+      <section class="story">
+        <h2>One Brief for Every Landing Page</h2>
+        <p>Each landing page had its own brief. I split its keywords into three groups: primary keywords for the title and main headings, secondary keywords that were good to repeat through the page, and long-tail keywords that each defined a specific section and its internal link, used only there.</p>
+        <p>Then I listed the intents behind those keywords, with the help of AI, so the writers' content would answer every one of them. Finally, I wrote the outline: each section, what it should say and what it was for.</p>
+        <p>I taught the two writers the basics of copywriting, then edited every draft and left comments for them to revise. The final Dubai Marina content in the raw data below includes my comments on that page.</p>
+        <p>Alongside the content, I worked with our WordPress developer on what the site needed and how each page should be built, from the reservation box to the fleet and destination cards.</p>
+      </section>
+
+      <section class="story">
+        <h2>Where It Stands Today</h2>
+        <p>From July 28 to September 16, 2025, the two writers delivered about 30 landing pages, some 29,000 words in total.</p>
+        <p>I left Saadatrent on October 5, 2025, before the pages went live, so I don't have traffic data for them. The site did launch, and the structure held: of the 39 Dubai landing pages on saadatrent.ae today, 35 use exactly the URLs I planned, and the same pattern has since been applied to Abu Dhabi, Sharjah and Ajman. The live sitemap lists more than 110 pages.</p>
+      </section>
+
+      <section class="wide" aria-labelledby="raw">
+        <h2 id="raw">The Raw Data</h2>
+        <p>Samples of my work on the project. The full keyword research file isn't included: it belongs to Saadatrent, and the confidentiality terms in my contract don't allow me to share it.</p>
+        <ul class="downloads">
+          <li><a href="samples/saadatrent-site-structure.pdf" target="_blank" rel="noopener">Site structure and URLs <span>PDF · 2 pages</span></a></li>
+          <li><a href="samples/saadatrent-main-page-wireframe.pdf" target="_blank" rel="noopener">Main page wireframe (Figma) <span>PDF · 8.8 MB</span></a></li>
+          <li><a href="samples/saadatrent-marina-brief.pdf" target="_blank" rel="noopener">Writer brief: Dubai Marina <span>PDF · 4 pages</span></a></li>
+          <li><a href="samples/saadatrent-marina-final-content.pdf" target="_blank" rel="noopener">Final content: Dubai Marina, with my comments <span>PDF · 6 pages</span></a></li>
+        </ul>
+
+        <div class="pair">
+          <figure class="proof">
+            <figcaption>Main page wireframe (top)</figcaption>
+            <a href="samples/saadatrent-main-page-wireframe.pdf" target="_blank" rel="noopener">
+              <img src="images/saadatrent-wireframe.webp" loading="lazy" alt="Figma wireframe of the Saadatrent Dubai main page: menu, hero with reservation box, why choose us and fleet list">
+            </a>
+          </figure>
+          <figure class="proof">
+            <figcaption>My first notebook sketch of the structure</figcaption>
+            <a href="images/saadatrent-sketch.webp" target="_blank" rel="noopener">
+              <img src="images/saadatrent-sketch.webp" loading="lazy" alt="Hand-drawn notebook sketch of the saadatrent.ae site structure with hubs, page families and URLs">
+            </a>
+          </figure>
+        </div>
+      </section>
+
+      <section class="story">
+        <h2>Would I Plan It the Same Way Again?</h2>
+        <p>The research and the structure, yes. But I planned more than 100 pages for a new site with almost no authority. A separate landing page for every area and every car type, all at once, risks ending up with thin pages that compete with each other. Today I'd launch the hub and fewer, stronger pages first, such as the no-deposit and airport pages, measure them, and split out new pages only where the data showed enough demand.</p>
+        <p>I'd also leave a measurement plan with the team: which reports to watch and what good looks like after three and six months, so the pages could be judged after I'd gone.</p>
+      </section>
+    </main>
+
+    <footer class="notes" aria-label="Sources">
+      <p><strong>Sources</strong></p>
+      <p>My project files: keyword research, site structure, content calendar, wireframe and briefs, 2025</p>
+      <p>saadatrent.ae live sitemap, checked January 2, 2027</p>
+      <p>Colleagues' names and internal links are left out. Search volumes are the keyword tool's averages at the time of the research.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // Show the page once both fonts are ready, or after 3 seconds at the most
+    (function () {
+      function show() { document.documentElement.classList.remove('fonts-loading'); }
+      if (document.fonts && document.fonts.load) {
+        Promise.all([
+          document.fonts.load('700 1em "Source Sans 3"'),
+          document.fonts.load('400 1em "Source Sans 3"')
+        ]).then(show, show);
+        setTimeout(show, 3000);
+      } else { show(); }
+    })();
+  </script>
+</body>
+</html>
